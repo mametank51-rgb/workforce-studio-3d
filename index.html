@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>WORKFORCE STUDIO 3D V3.0 — REALTIME FACTORY &amp; BUSINESS SIMULATION EDITION</title>
+<title>WORKFORCE STUDIO 3D V4.0 — MANAGEMENT LAB EDITION</title>
 <style>
 /* ============================================================================
  * WORKFORCE STUDIO 3D V3.0 — REALTIME FACTORY & BUSINESS SIMULATION EDITION
@@ -419,6 +419,948 @@ details.ctrl-group[open] summary::after { content: "▴"; }
   padding: 5px 8px !important; font-size: 11px !important;
 }
 
+
+/* === V4.0 MANAGEMENT LAB EDITION STYLES === */
+/* ============================================================================
+ * WORKFORCE STUDIO 3D V4.0 — MANAGEMENT LAB EDITION
+ * Unified Educational Lab Theme (PC + Tablet + Smartphone Responsive)
+ * Color Standard: Factory A = Cyan/Blue (#38bdf8), Factory B = Emerald (#22c55e), Factory C = Amber (#f59e0b)
+ * ============================================================================ */
+
+:root {
+  --lab-a: #38bdf8;
+  --lab-a-bg: rgba(56, 189, 248, 0.14);
+  --lab-b: #22c55e;
+  --lab-b-bg: rgba(34, 197, 94, 0.14);
+  --lab-c: #f59e0b;
+  --lab-c-bg: rgba(245, 158, 11, 0.14);
+  --lab-danger: #ef4444;
+  --lab-danger-bg: rgba(239, 68, 68, 0.14);
+  --lab-purple: #a78bfa;
+}
+
+html, body {
+  overflow-x: hidden;
+}
+
+body.v4-mode-lab {
+  overflow-y: auto;
+  height: auto;
+  min-height: 100vh;
+}
+
+body.v4-mode-free {
+  overflow: hidden;
+  height: 100vh;
+}
+
+#v4-root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  width: 100%;
+  background: var(--bg-0);
+  color: var(--text-0);
+}
+
+body.v4-mode-free #v4-root {
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* V4 Top Global Bar */
+.v4-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 14px;
+  background: rgba(10, 18, 35, 0.96);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.v4-brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+}
+
+.v4-logo {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #0ea5e9, #22c55e);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 13px;
+  color: #fff;
+  flex-shrink: 0;
+  box-shadow: 0 2px 10px rgba(14, 165, 233, 0.35);
+}
+
+.v4-brand-text h1 {
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+}
+
+.v4-brand-text .sub {
+  font-size: 10px;
+  color: var(--text-2);
+}
+
+.v4-nav-strip {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.v4-nav-btn {
+  padding: 5px 9px;
+  font-size: 11.5px;
+  font-weight: 600;
+  border-radius: 7px;
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  color: var(--text-1);
+  white-space: nowrap;
+}
+
+.v4-nav-btn:hover {
+  background: var(--bg-3);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.v4-nav-btn.active {
+  background: linear-gradient(135deg, #0284c7, #2563eb);
+  border-color: #7dd3fc;
+  color: #fff;
+}
+
+.v4-nav-btn.free-btn {
+  background: rgba(129, 140, 248, 0.16);
+  border-color: #818cf8;
+  color: #e0e7ff;
+}
+
+.v4-nav-btn.free-btn.active {
+  background: linear-gradient(135deg, #4f46e5, #7c3aed);
+  border-color: #c4b5fd;
+  color: #fff;
+}
+
+/* HOME VIEW (LAB DIRECTORY) */
+.v4-home-wrap {
+  max-width: 1240px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 20px 16px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.v4-hero {
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.16), rgba(34, 197, 94, 0.10), rgba(15, 23, 42, 0.95));
+  border: 1px solid var(--border-hi);
+  border-radius: 14px;
+  padding: 20px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.v4-hero h2 {
+  font-size: 20px;
+  font-weight: 800;
+  margin-bottom: 6px;
+  color: #fff;
+}
+
+.v4-hero p {
+  font-size: 13px;
+  color: var(--text-1);
+  max-width: 720px;
+  line-height: 1.6;
+}
+
+.v4-hero-stats {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.v4-stat-pill {
+  background: rgba(7, 13, 26, 0.78);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px 14px;
+  text-align: center;
+}
+
+.v4-stat-pill .num {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--accent);
+  font-family: var(--mono);
+}
+
+.v4-stat-pill .lbl {
+  font-size: 10.5px;
+  color: var(--text-2);
+}
+
+.v4-lab-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+}
+
+.v4-lab-card {
+  background: var(--bg-1);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  cursor: pointer;
+  transition: transform 0.14s, border-color 0.15s, box-shadow 0.15s;
+}
+
+.v4-lab-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  box-shadow: 0 8px 24px rgba(2, 132, 199, 0.2);
+}
+
+.v4-lab-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.v4-lab-badge {
+  font-family: var(--mono);
+  font-weight: 800;
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgba(56, 189, 248, 0.16);
+  color: #7dd3fc;
+  border: 1px solid rgba(56, 189, 248, 0.4);
+}
+
+.v4-note-badge {
+  font-size: 10.5px;
+  padding: 2px 7px;
+  border-radius: 10px;
+  background: rgba(34, 197, 94, 0.15);
+  color: #86efac;
+  border: 1px solid rgba(34, 197, 94, 0.35);
+}
+
+.v4-lab-card h3 {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: #fff;
+  line-height: 1.4;
+}
+
+.v4-lab-card .desc {
+  font-size: 12px;
+  color: var(--text-2);
+  line-height: 1.5;
+  flex: 1;
+}
+
+.v4-lab-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--accent);
+  padding-top: 6px;
+  border-top: 1px solid rgba(35, 56, 96, 0.6);
+}
+
+.v4-free-card {
+  background: linear-gradient(135deg, rgba(79, 70, 229, 0.2), rgba(14, 165, 233, 0.12));
+  border: 1px solid #818cf8;
+  border-radius: 12px;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+/* LAB WORKSPACE SHELL */
+.v4-lab-wrap {
+  max-width: 1340px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 14px 14px 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* 1. Question Header */
+.v4-question-banner {
+  background: linear-gradient(135deg, #0d1c38 0%, #091326 100%);
+  border: 1px solid var(--border-hi);
+  border-left: 5px solid var(--accent);
+  border-radius: 12px;
+  padding: 14px 18px;
+}
+
+.v4-q-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.v4-q-title {
+  font-size: 20px;
+  font-weight: 900;
+  color: #fff;
+  line-height: 1.35;
+  margin-bottom: 4px;
+}
+
+.v4-q-sub {
+  font-size: 12.5px;
+  color: var(--text-1);
+}
+
+/* 2. One-Touch Experiment & Note Export Bar */
+.v4-action-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  background: var(--bg-1);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px 12px;
+}
+
+.v4-btn-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.v4-preset-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  background: rgba(17, 30, 56, 0.72);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 7px 12px;
+}
+
+.v4-preset-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #fde68a;
+  margin-right: 4px;
+}
+
+.v4-preset-btn {
+  padding: 5px 10px;
+  font-size: 11.5px;
+  border-radius: 7px;
+  background: var(--bg-2);
+  border: 1px solid var(--border-hi);
+  color: var(--text-0);
+}
+
+.v4-preset-btn:hover {
+  border-color: #f59e0b;
+  background: rgba(245, 158, 11, 0.16);
+}
+
+.v4-preset-btn.active {
+  background: rgba(245, 158, 11, 0.24);
+  border-color: #fbbf24;
+  color: #fef3c7;
+}
+
+/* 3. Main 2-Column Lab Layout */
+.v4-lab-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(320px, 0.95fr);
+  gap: 12px;
+  align-items: start;
+}
+
+.v4-card {
+  background: var(--bg-1);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+}
+
+.v4-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.v4-card-title {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+/* Visualization Stage */
+.v4-stage-3d {
+  position: relative;
+  width: 100%;
+  height: 310px;
+  background: #060b16;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.v4-stage-3d canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.v4-stage-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 4;
+  background: rgba(7, 13, 26, 0.86);
+  border: 1px solid var(--border-hi);
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-0);
+}
+
+.v4-chart-wrap {
+  position: relative;
+  width: 100%;
+  height: 290px;
+  background: #070e1d;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.v4-chart-wrap.tall {
+  height: 340px;
+}
+
+.v4-chart-wrap canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Controls Area */
+.v4-ctrl-list {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.v4-ctrl-item {
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 9px 11px;
+}
+
+.v4-ctrl-item.fac-a { border-left: 4px solid var(--lab-a); }
+.v4-ctrl-item.fac-b { border-left: 4px solid var(--lab-b); }
+.v4-ctrl-item.fac-c { border-left: 4px solid var(--lab-c); }
+
+.v4-ctrl-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.v4-ctrl-val {
+  font-family: var(--mono);
+  font-size: 14px;
+  font-weight: 800;
+  color: #7dd3fc;
+}
+
+.v4-ctrl-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.v4-ctrl-row input[type="range"] {
+  flex: 1;
+  accent-color: #38bdf8;
+  height: 6px;
+  cursor: pointer;
+}
+
+.v4-ctrl-row input[type="number"] {
+  width: 78px;
+  background: var(--bg-0);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 4px 6px;
+  font-family: var(--mono);
+  font-size: 12px;
+  text-align: right;
+}
+
+/* KPI Result Cards */
+.v4-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.v4-kpi-card {
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.v4-kpi-card.fac-a { border-top: 3px solid var(--lab-a); }
+.v4-kpi-card.fac-b { border-top: 3px solid var(--lab-b); }
+.v4-kpi-card.fac-c { border-top: 3px solid var(--lab-c); }
+.v4-kpi-card.good { border-top: 3px solid var(--good); background: rgba(34, 197, 94, 0.08); }
+.v4-kpi-card.bad { border-top: 3px solid var(--bad); background: rgba(239, 68, 68, 0.08); }
+.v4-kpi-card.warn { border-top: 3px solid var(--warn); background: rgba(245, 158, 11, 0.08); }
+
+.v4-kpi-lbl {
+  font-size: 11px;
+  color: var(--text-2);
+  font-weight: 600;
+}
+
+.v4-kpi-num {
+  font-size: 20px;
+  font-weight: 900;
+  font-family: var(--mono);
+  color: #fff;
+  line-height: 1.2;
+}
+
+.v4-kpi-sub {
+  font-size: 11px;
+  color: var(--text-1);
+}
+
+.v4-delta {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+.v4-delta.up { background: var(--good-bg); color: #86efac; }
+.v4-delta.down { background: var(--bad-bg); color: #fca5a5; }
+.v4-delta.flat { background: rgba(148, 163, 184, 0.14); color: var(--text-2); }
+
+/* Educational Spotlight Callout */
+.v4-spotlight {
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(34, 197, 94, 0.10));
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  padding: 11px 14px;
+  margin-bottom: 10px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #fff;
+}
+
+.v4-spotlight .step-1 { color: #7dd3fc; font-weight: 800; }
+.v4-spotlight .step-2 { color: #86efac; font-weight: 800; margin-top: 3px; }
+
+/* Dynamic Explanation Panel */
+.v4-explain-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 10px;
+}
+
+.v4-exp-box {
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 11px 13px;
+}
+
+.v4-exp-box h4 {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--accent);
+  margin-bottom: 5px;
+}
+
+.v4-exp-box p, .v4-exp-box li {
+  font-size: 12.5px;
+  color: var(--text-1);
+  line-height: 1.6;
+}
+
+.v4-exp-box.conclusion {
+  grid-column: 1 / -1;
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.12), rgba(15, 23, 42, 0.95));
+  border-color: var(--accent);
+}
+
+/* Before/After Compare Drawer */
+.v4-ba-panel {
+  background: rgba(15, 23, 42, 0.95);
+  border: 1px solid #fbbf24;
+  border-radius: 10px;
+  padding: 12px;
+  display: none;
+}
+
+.v4-ba-panel.open {
+  display: block;
+}
+
+/* Skill Matrix Table (LAB 04) */
+.v4-matrix-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11.5px;
+  margin-top: 8px;
+}
+
+.v4-matrix-table th, .v4-matrix-table td {
+  border: 1px solid var(--border);
+  padding: 5px 6px;
+  text-align: center;
+}
+
+.v4-matrix-table th {
+  background: var(--bg-3);
+  color: var(--text-1);
+}
+
+.v4-skill-cell {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-weight: 700;
+  font-size: 11px;
+}
+
+.v4-skill-cell.home { background: rgba(56, 189, 248, 0.25); color: #7dd3fc; }
+.v4-skill-cell.multi { background: rgba(34, 197, 94, 0.25); color: #86efac; }
+.v4-skill-cell.none { color: #475569; }
+
+/* Trade-off Matrix (LAB 08) */
+.v4-tradeoff-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.v4-tradeoff-item {
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 9px 11px;
+}
+
+.v4-tradeoff-item .pair {
+  font-size: 12px;
+  font-weight: 800;
+  color: #fde68a;
+  margin-bottom: 4px;
+}
+
+.v4-tradeoff-item .note {
+  font-size: 11.5px;
+  color: var(--text-1);
+  line-height: 1.45;
+}
+
+/* Collapsible Glossary & Advanced Settings */
+details.v4-details {
+  background: var(--bg-1);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 14px;
+}
+
+details.v4-details summary {
+  cursor: pointer;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--text-1);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+details.v4-details summary::after {
+  content: "▾ 開く";
+  font-size: 11px;
+  color: var(--accent);
+}
+
+details.v4-details[open] summary::after {
+  content: "▴ 閉じる";
+}
+
+.v4-glossary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.v4-gloss-item {
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+
+.v4-gloss-item .term {
+  font-size: 12px;
+  font-weight: 800;
+  color: #7dd3fc;
+  margin-bottom: 3px;
+}
+
+.v4-gloss-item .def {
+  font-size: 11.5px;
+  color: var(--text-1);
+  line-height: 1.5;
+}
+
+/* Free Simulation View Container */
+#v4-free-view {
+  flex: 1;
+  min-height: 0;
+  display: none;
+  flex-direction: column;
+}
+
+#v4-free-view.active {
+  display: flex;
+}
+
+#v4-free-view #v3-app {
+  height: calc(100vh - 50px);
+}
+
+/* Toast Notification */
+.v4-toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 999;
+  background: rgba(15, 23, 42, 0.96);
+  border: 1px solid var(--good);
+  color: #bbf7d0;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-size: 12.5px;
+  font-weight: 700;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.v4-toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Disclaimer Footer */
+.v4-footer-note {
+  text-align: center;
+  font-size: 11px;
+  color: var(--text-2);
+  padding: 12px 16px;
+  border-top: 1px solid var(--border);
+  background: var(--bg-1);
+  line-height: 1.5;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 960px) {
+  .v4-lab-main {
+    grid-template-columns: 1fr;
+  }
+  .v4-q-title {
+    font-size: 17px;
+  }
+}
+
+@media (max-width: 640px) {
+  .v4-topbar {
+    padding: 6px 10px;
+  }
+  .v4-nav-strip {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    max-width: 100%;
+    padding-bottom: 2px;
+  }
+  .v4-lab-wrap {
+    padding: 10px 10px 28px;
+  }
+  .v4-q-title {
+    font-size: 16px;
+  }
+  .v4-kpi-num {
+    font-size: 17px;
+  }
+  .v4-stage-3d {
+    height: 250px;
+  }
+  .v4-chart-wrap {
+    height: 245px;
+  }
+  .v4-action-toolbar {
+    padding: 8px;
+  }
+  .v4-btn-group button {
+    font-size: 11px;
+    padding: 5px 8px;
+  }
+}
+
+/* === 3D-FIRST HERO STUDIO OVERRIDES === */
+.v4-hero { display: block !important; }
+.v4-lab-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.72fr) minmax(320px, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+.v4-stage-3d.hero-3d {
+  position: relative;
+  width: 100%;
+  height: 490px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 30%, #0f1f3d 0%, #060c19 100%);
+  border: 1px solid rgba(56,189,248,0.28);
+  box-shadow: inset 0 0 40px rgba(0,0,0,0.45);
+}
+.v4-stage-3d.hero-3d canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.v4-3d-cam-bar {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  z-index: 6;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  background: rgba(7, 13, 26, 0.80);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(56,189,248,0.28);
+  border-radius: 10px;
+  padding: 5px 7px;
+}
+.v4-3d-cam-btn {
+  background: rgba(30, 41, 59, 0.85);
+  color: #cbd5e1;
+  border: 1px solid rgba(148,163,184,0.25);
+  border-radius: 6px;
+  padding: 4px 9px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.v4-3d-cam-btn:hover, .v4-3d-cam-btn.active {
+  background: rgba(56,189,248,0.22);
+  color: #f8fafc;
+  border-color: #38bdf8;
+}
+.v4-3d-hint-pill {
+  position: absolute;
+  bottom: 14px;
+  right: 12px;
+  z-index: 6;
+  font-size: 10.5px;
+  color: #94a3b8;
+  background: rgba(7, 13, 26, 0.72);
+  border: 1px solid rgba(148,163,184,0.2);
+  border-radius: 999px;
+  padding: 4px 10px;
+  pointer-events: none;
+}
+.v4-analytics-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+@media (max-width: 1024px) {
+  .v4-lab-main, .v4-analytics-row { grid-template-columns: 1fr; }
+  .v4-stage-3d.hero-3d { height: 370px; }
+}
+
 </style>
 </head>
 <body>
@@ -545,13 +1487,14 @@ function createIntroScenarioWorkers(allocation = [3, 4, 2, 3], processes = creat
     const proc = processes[pIdx];
     for (let i = 0; i < count; i++) {
       const skills = {};
-      processes.forEach((p, idx) => { skills[p.id] = idx === pIdx ? 2 : 2; });
+      processes.forEach((p, idx) => { skills[p.id] = idx === pIdx ? 3 : 0; });
       workers.push({
         id: 'W' + String(idNum).padStart(3, '0'),
         name: '作業者 ' + String(idNum).padStart(2, '0'),
         type: 'general',
         homeProcessId: proc.id,
         roleMode: 'dedicated', // dedicated | multi | support
+        canSupport: false,
         skills,
         exp: 2,
         speed: 1.0,
@@ -5010,6 +5953,15 @@ function setupIntroFactory(sim, allocation = [3, 4, 2, 3]) {
   sim.reset(sim.seed || 20260101);
 }
 
+function computeMultiSkillRatePct(sim) {
+  const active = (sim.workers || []).filter(w => !w.absent);
+  if (!active.length) return 0;
+  const multiCount = active.filter(w =>
+    (sim.processes || []).filter(p => (w.skills?.[p.id] ?? 0) >= 2).length >= 2
+  ).length;
+  return (multiCount / active.length) * 100;
+}
+
 function applyMultiSkillRate(sim, pct, mode = 'instant') {
   const rate = Math.max(0, Math.min(100, Number(pct) || 0)) / 100;
   const activeWorkers = sim.workers.filter(w => !w.absent);
@@ -5023,7 +5975,7 @@ function applyMultiSkillRate(sim, pct, mode = 'instant') {
     procs.forEach((p, pIdx) => {
       if (p.id === w.homeProcessId) {
         w.skills[p.id] = Math.max(3, w.skills[p.id] || 3);
-      } else if (isMulti && Math.abs(pIdx - homeIdx) <= 2) {
+      } else if (isMulti && (Math.abs(pIdx - homeIdx) <= 2 || procs.length <= 2)) {
         if (mode === 'training') {
           // Practical training mode: worker enters training (consumes work time & cost) before mastering
           w.skills[p.id] = Math.max(2, w.skills[p.id] || 2);
@@ -6329,8 +7281,13 @@ class WorkforceStudioV3App {
           }
         });
       } else if (act === 'multi') {
-        this._mutateWithCausal('多能工化率を75%に引き上げ', () => {
-          applyMultiSkillRate(this.sim, 75, this.multiMode);
+        const beforePct = Math.round(computeMultiSkillRatePct(this.sim));
+        const targetPct = beforePct >= 75 ? 100 : 75;
+        const lbl = targetPct > beforePct
+          ? `多能工化率を ${beforePct}% → ${targetPct}% に引き上げ`
+          : `多能工化率を ${targetPct}% に維持・再確認`;
+        this._mutateWithCausal(lbl, () => {
+          applyMultiSkillRate(this.sim, targetPct, this.multiMode);
         });
       } else if (act === 'insp2x') {
         this._mutateWithCausal('ボトルネック（検査）の設備能力を2倍に増強', () => {
@@ -6680,8 +7637,7 @@ class WorkforceStudioV3App {
     const n = this.sim.workers.length;
     const rngStaff = document.getElementById('rng-total-staff');
     if (rngStaff) { rngStaff.value = Math.min(100, n); document.getElementById('val-total-staff').textContent = `${n}名`; }
-    const multiCount = this.sim.workers.filter(w => !w.absent && w.canSupport).length;
-    const multiPct = Math.round((multiCount / Math.max(1, n)) * 100);
+    const multiPct = Math.round(computeMultiSkillRatePct(this.sim));
     const rngMulti = document.getElementById('rng-multi-rate');
     if (rngMulti) { rngMulti.value = multiPct; document.getElementById('val-multi-rate').textContent = `${multiPct}%`; }
     const rngPrice = document.getElementById('rng-price');
@@ -6883,6 +7839,7 @@ class WorkforceStudioV3App {
   /* Main Simulation & Rendering Loop */
   _startLoop() {
     const tick = (ts) => {
+      if (this._v4Paused) { this._lastFrameTs = ts; requestAnimationFrame(tick); return; }
       const dt = this._lastFrameTs ? Math.min(0.05, (ts - this._lastFrameTs) / 1000) : 0.016;
       this._lastFrameTs = ts;
 
@@ -7755,11 +8712,3231 @@ class WorkforceStudioV3App {
   }
 }
 
+
+/* === V4.0 MANAGEMENT LAB EDITION MODULES === */
+/* ============================================================================
+ * v4_lab_3d.js
+ * WORKFORCE STUDIO 3D V4.0 — 3D-FIRST MANAGEMENT LAB RENDERER
+ * Pure WebGL 3D Engine (reusing V3.0 Mat4, buildBoxGeo, buildCylinderGeo)
+ * + Graceful Canvas 2D Fallback
+ * Dedicated realtime 3D factory scenes for ALL 8 LABs (LAB 01 - LAB 08).
+ * ============================================================================ */
+
+class Lab3DStage {
+  constructor(glCanvas, hudCanvas) {
+    this.glCanvas = glCanvas;
+    this.hudCanvas = hudCanvas;
+    this.hudCtx = hudCanvas ? hudCanvas.getContext('2d') : null;
+    this.gl = null;
+    this.use2D = false;
+    this.paused = false;
+
+    this.yaw = 0.42;
+    this.pitch = 0.50;
+    this.dist = 25.5;
+    this.target = [0, 0.8, 0];
+    this.targetPreset = { yaw: 0.42, pitch: 0.50, dist: 25.5, target: [0, 0.8, 0] };
+    this.time = 0;
+    this.lastW = 0;
+    this.lastH = 0;
+    this.viewProj = new Float32Array(16);
+
+    this._initGL();
+    this._bindOrbit();
+  }
+
+  setCameraPreset(preset) {
+    if (preset === 'overview') {
+      this.targetPreset = { yaw: 0.42, pitch: 0.50, dist: 25.5, target: [0, 0.8, 0] };
+    } else if (preset === 'front') {
+      this.targetPreset = { yaw: 0.0, pitch: 0.34, dist: 24.0, target: [0, 1.0, 0] };
+    } else if (preset === 'top') {
+      this.targetPreset = { yaw: 0.02, pitch: 1.15, dist: 26.5, target: [0, 0, 0] };
+    } else if (preset === 'left') {
+      this.targetPreset = { yaw: 0.25, pitch: 0.46, dist: 18.5, target: [-4.5, 0.8, 0] };
+    } else if (preset === 'right') {
+      this.targetPreset = { yaw: -0.25, pitch: 0.46, dist: 18.5, target: [4.5, 0.8, 0] };
+    }
+    this.yaw = this.targetPreset.yaw;
+    this.pitch = this.targetPreset.pitch;
+    this.dist = this.targetPreset.dist;
+    this.target = this.targetPreset.target.slice();
+  }
+
+  _initGL() {
+    if (!this.glCanvas) { this.use2D = true; return; }
+    try {
+      const gl = this.glCanvas.getContext('webgl', { antialias: true, alpha: false, preserveDrawingBuffer: true });
+      if (!gl || typeof Mat4 === 'undefined' || typeof buildBoxGeo === 'undefined') {
+        this.use2D = true;
+        return;
+      }
+      this.gl = gl;
+
+      const vs = `
+        attribute vec3 aPos;
+        attribute vec3 aNorm;
+        uniform mat4 uMVP;
+        uniform mat4 uModel;
+        varying vec3 vNorm;
+        varying vec3 vWPos;
+        void main() {
+          vec4 wp = uModel * vec4(aPos, 1.0);
+          vWPos = wp.xyz;
+          vNorm = mat3(uModel) * aNorm;
+          gl_Position = uMVP * vec4(aPos, 1.0);
+        }
+      `;
+      const fs = `
+        precision mediump float;
+        varying vec3 vNorm;
+        varying vec3 vWPos;
+        uniform vec3 uColor;
+        uniform float uEmissive;
+        uniform float uIsFloor;
+        void main() {
+          vec3 N = normalize(vNorm);
+          vec3 L1 = normalize(vec3(0.55, 0.85, 0.45));
+          vec3 L2 = normalize(vec3(-0.4, 0.5, -0.6));
+          float d1 = max(dot(N, L1), 0.0);
+          float d2 = max(dot(N, L2), 0.0) * 0.35;
+          vec3 base = uColor;
+          if (uIsFloor > 0.5) {
+            float gx = abs(fract(vWPos.x * 0.5 + 0.5) - 0.5);
+            float gz = abs(fract(vWPos.z * 0.5 + 0.5) - 0.5);
+            float line = (gx < 0.024 || gz < 0.024) ? 1.0 : 0.0;
+            base = mix(uColor, vec3(0.14, 0.24, 0.38), line * 0.48);
+          }
+          vec3 lit = base * (0.36 + 0.64 * d1 + d2) + base * uEmissive;
+          gl_FragColor = vec4(lit, 1.0);
+        }
+      `;
+      const compile = (type, src) => {
+        const s = gl.createShader(type);
+        gl.shaderSource(s, src);
+        gl.compileShader(s);
+        return s;
+      };
+      const prog = gl.createProgram();
+      gl.attachShader(prog, compile(gl.VERTEX_SHADER, vs));
+      gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, fs));
+      gl.linkProgram(prog);
+      this.prog = prog;
+      this.loc = {
+        aPos: gl.getAttribLocation(prog, 'aPos'),
+        aNorm: gl.getAttribLocation(prog, 'aNorm'),
+        uMVP: gl.getUniformLocation(prog, 'uMVP'),
+        uModel: gl.getUniformLocation(prog, 'uModel'),
+        uColor: gl.getUniformLocation(prog, 'uColor'),
+        uEmissive: gl.getUniformLocation(prog, 'uEmissive'),
+        uIsFloor: gl.getUniformLocation(prog, 'uIsFloor')
+      };
+
+      const makeMesh = (floatArr) => {
+        const buf = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+        gl.bufferData(gl.ARRAY_BUFFER, floatArr, gl.STATIC_DRAW);
+        return { buf, vertCount: Math.floor(floatArr.length / 6) };
+      };
+      this.meshes = {
+        box: makeMesh(buildBoxGeo()),
+        cyl: makeMesh(buildCylinderGeo(16))
+      };
+      this._projMat = Mat4.create();
+      this._viewMat = Mat4.create();
+      this._modelMat = Mat4.create();
+      this._mvpMat = Mat4.create();
+
+      gl.enable(gl.DEPTH_TEST);
+      gl.clearColor(0.035, 0.065, 0.125, 1.0);
+    } catch (e) {
+      this.use2D = true;
+    }
+  }
+
+  _bindOrbit() {
+    const el = this.hudCanvas || this.glCanvas;
+    if (!el) return;
+    let dragging = false, lx = 0, ly = 0;
+    const onDown = (x, y) => { dragging = true; lx = x; ly = y; };
+    const onMove = (x, y) => {
+      if (!dragging) return;
+      const dx = x - lx, dy = y - ly;
+      lx = x; ly = y;
+      this.yaw -= dx * 0.008;
+      this.pitch = Math.max(0.16, Math.min(1.30, this.pitch + dy * 0.007));
+    };
+    const onUp = () => { dragging = false; };
+    this._onMouseMove = (e) => onMove(e.clientX, e.clientY);
+    this._onMouseUp = () => onUp();
+    el.addEventListener('mousedown', e => onDown(e.clientX, e.clientY));
+    window.addEventListener('mousemove', this._onMouseMove);
+    window.addEventListener('mouseup', this._onMouseUp);
+    el.addEventListener('wheel', e => {
+      e.preventDefault();
+      this.dist = Math.max(11, Math.min(42, this.dist + e.deltaY * 0.014));
+    }, { passive: false });
+    el.addEventListener('touchstart', e => {
+      if (e.touches.length === 1) onDown(e.touches[0].clientX, e.touches[0].clientY);
+    }, { passive: true });
+    el.addEventListener('touchmove', e => {
+      if (e.touches.length === 1) onMove(e.touches[0].clientX, e.touches[0].clientY);
+    }, { passive: true });
+    el.addEventListener('touchend', onUp);
+  }
+
+  dispose() {
+    if (this._onMouseMove) window.removeEventListener('mousemove', this._onMouseMove);
+    if (this._onMouseUp) window.removeEventListener('mouseup', this._onMouseUp);
+    this._onMouseMove = null;
+    this._onMouseUp = null;
+  }
+
+  resize() {
+    if (!this.glCanvas || !this.hudCanvas) return;
+    const rect = this.glCanvas.parentElement.getBoundingClientRect();
+    const w = Math.max(300, Math.floor(rect.width));
+    const h = Math.max(260, Math.floor(rect.height));
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    if (w !== this.lastW || h !== this.lastH) {
+      this.lastW = w; this.lastH = h;
+      this.glCanvas.width = Math.floor(w * dpr);
+      this.glCanvas.height = Math.floor(h * dpr);
+      this.hudCanvas.width = Math.floor(w * dpr);
+      this.hudCanvas.height = Math.floor(h * dpr);
+      if (this.hudCtx) this.hudCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (this.gl) this.gl.viewport(0, 0, this.glCanvas.width, this.glCanvas.height);
+    }
+  }
+
+  _updateCamera() {
+    const aspect = Math.max(0.5, this.lastW / Math.max(1, this.lastH));
+    Mat4.perspective(this._projMat, 0.70, aspect, 0.2, 160);
+    const ex = this.target[0] + Math.sin(this.yaw) * Math.cos(this.pitch) * this.dist;
+    const ey = this.target[1] + Math.sin(this.pitch) * this.dist;
+    const ez = this.target[2] + Math.cos(this.yaw) * Math.cos(this.pitch) * this.dist;
+    Mat4.lookAt(this._viewMat, [ex, ey, ez], this.target, [0, 1, 0]);
+    Mat4.multiply(this.viewProj, this._projMat, this._viewMat);
+  }
+
+  _draw(mesh, tx, ty, tz, ry, sx, sy, sz, rgb, em = 0.0, isFloor = 0.0) {
+    const gl = this.gl;
+    if (!gl || !mesh) return;
+    Mat4.trs(this._modelMat, tx, ty, tz, ry, sx, sy, sz);
+    Mat4.multiply(this._mvpMat, this.viewProj, this._modelMat);
+    gl.uniformMatrix4fv(this.loc.uModel, false, this._modelMat);
+    gl.uniformMatrix4fv(this.loc.uMVP, false, this._mvpMat);
+    gl.uniform3fv(this.loc.uColor, rgb);
+    gl.uniform1f(this.loc.uEmissive, em);
+    gl.uniform1f(this.loc.uIsFloor, isFloor);
+
+    gl.bindBuffer(gl.ARRAY_BUFFER, mesh.buf);
+    gl.enableVertexAttribArray(this.loc.aPos);
+    gl.vertexAttribPointer(this.loc.aPos, 3, gl.FLOAT, false, 24, 0);
+    gl.enableVertexAttribArray(this.loc.aNorm);
+    gl.vertexAttribPointer(this.loc.aNorm, 3, gl.FLOAT, false, 24, 12);
+    gl.drawArrays(gl.TRIANGLES, 0, mesh.vertCount);
+  }
+
+  _drawWorker3D(x, z, helmetRgb, ringRgb, phase, isWorking, isWalking, dimmed = false) {
+    const bob = isWalking ? Math.abs(Math.sin(phase * 7)) * 0.14 : (isWorking ? Math.sin(phase * 5) * 0.05 : 0);
+    const bodyCol = dimmed ? [0.28, 0.33, 0.42] : [0.22, 0.42, 0.68];
+    const legCol = dimmed ? [0.20, 0.24, 0.30] : [0.15, 0.23, 0.36];
+    this._draw(this.meshes.cyl, x, 0.03, z, 0, 0.95, 0.05, 0.95, ringRgb, dimmed ? 0.0 : 0.35);
+    this._draw(this.meshes.box, x - 0.12, 0.35, z, 0, 0.16, 0.65, 0.18, legCol);
+    this._draw(this.meshes.box, x + 0.12, 0.35, z, 0, 0.16, 0.65, 0.18, legCol);
+    this._draw(this.meshes.box, x, 0.98 + bob, z, 0, 0.46, 0.62, 0.28, bodyCol);
+    const armLift = isWorking ? Math.sin(phase * 6) * 0.12 : 0;
+    this._draw(this.meshes.box, x - 0.32, 0.96 + bob + armLift, z + 0.12, 0, 0.14, 0.48, 0.16, bodyCol);
+    this._draw(this.meshes.box, x + 0.32, 0.96 + bob - armLift, z + 0.12, 0, 0.14, 0.48, 0.16, bodyCol);
+    this._draw(this.meshes.cyl, x, 1.48 + bob, z, 0, 0.34, 0.30, 0.34, dimmed ? [0.45, 0.45, 0.48] : [0.92, 0.78, 0.66]);
+    this._draw(this.meshes.cyl, x, 1.66 + bob, z, 0, 0.40, 0.16, 0.40, helmetRgb, dimmed ? 0.0 : 0.22);
+  }
+
+  _drawMachine3D(x, z, type, isActive, statusRgb, scale = 1.0) {
+    const s = scale;
+    this._draw(this.meshes.box, x, 0.14 * s, z, 0, 2.3 * s, 0.28 * s, 1.9 * s, [0.16, 0.22, 0.32]);
+    if (type === 'cnc') {
+      this._draw(this.meshes.box, x, 1.05 * s, z, 0, 2.0 * s, 1.55 * s, 1.5 * s, [0.22, 0.32, 0.46]);
+      this._draw(this.meshes.box, x, 1.12 * s, z + 0.77 * s, 0, 1.2 * s, 0.75 * s, 0.06 * s, isActive ? [0.18, 0.62, 0.88] : [0.10, 0.16, 0.24], isActive ? 0.35 : 0);
+      this._draw(this.meshes.cyl, x + 0.78 * s, 2.15 * s, z - 0.45 * s, 0, 0.22 * s, 0.62 * s, 0.22 * s, statusRgb, isActive ? 0.48 : 0.05);
+    } else if (type === 'inspect') {
+      this._draw(this.meshes.box, x, 0.85 * s, z, 0, 2.0 * s, 1.15 * s, 1.4 * s, [0.20, 0.34, 0.40]);
+      this._draw(this.meshes.box, x, 1.65 * s, z - 0.1 * s, 0, 1.5 * s, 0.5 * s, 0.8 * s, [0.26, 0.44, 0.56]);
+      const pulse = isActive ? (0.28 + 0.22 * Math.sin(this.time * 6)) : 0.04;
+      this._draw(this.meshes.box, x, 1.32 * s, z + 0.32 * s, 0, 1.05 * s, 0.10 * s, 0.45 * s, statusRgb, pulse);
+      this._draw(this.meshes.cyl, x + 0.75 * s, 2.15 * s, z - 0.45 * s, 0, 0.20 * s, 0.55 * s, 0.20 * s, statusRgb, 0.42);
+    } else if (type === 'pack') {
+      this._draw(this.meshes.box, x, 0.72 * s, z, 0, 2.1 * s, 0.9 * s, 1.5 * s, [0.25, 0.30, 0.40]);
+      this._draw(this.meshes.box, x, 1.45 * s, z - 0.3 * s, 0, 1.8 * s, 0.7 * s, 0.45 * s, [0.30, 0.38, 0.50]);
+      this._draw(this.meshes.cyl, x + 0.78 * s, 2.0 * s, z - 0.45 * s, 0, 0.20 * s, 0.5 * s, 0.20 * s, statusRgb, 0.36);
+    } else if (type === 'robot') {
+      this._draw(this.meshes.cyl, x, 0.35 * s, z, 0, 1.45 * s, 0.42 * s, 1.45 * s, [0.18, 0.25, 0.36]);
+      const swing = isActive ? Math.sin(this.time * 3.0) * 0.75 : 0;
+      this._draw(this.meshes.cyl, x, 0.95 * s, z, swing, 0.55 * s, 0.85 * s, 0.55 * s, [0.95, 0.62, 0.10], 0.18);
+      const ax = x + Math.sin(swing) * 0.75 * s;
+      const az = z + Math.cos(swing) * 0.75 * s;
+      this._draw(this.meshes.box, ax, 1.65 * s, az, swing, 0.30 * s, 0.92 * s, 0.30 * s, [0.98, 0.72, 0.16], 0.22);
+      const bx = x + Math.sin(swing) * 1.48 * s;
+      const bz = z + Math.cos(swing) * 1.48 * s;
+      this._draw(this.meshes.box, bx, 1.55 * s, bz, swing, 0.24 * s, 0.24 * s, 0.88 * s, [0.25, 0.82, 0.95], 0.35);
+      this._draw(this.meshes.box, x - 1.5 * s, 0.5 * s, z + 1.1 * s, 0, 0.08, 1.0 * s, 2.2 * s, [0.95, 0.75, 0.15], 0.15);
+      this._draw(this.meshes.box, x + 1.5 * s, 0.5 * s, z + 1.1 * s, 0, 0.08, 1.0 * s, 2.2 * s, [0.95, 0.75, 0.15], 0.15);
+    }
+  }
+
+  _drawWipStack3D(baseX, baseZ, count, maxVisual = 28) {
+    const n = Math.min(maxVisual, Math.max(0, Math.round(count)));
+    this._draw(this.meshes.box, baseX, 0.04, baseZ, 0, 2.2, 0.08, 1.8, [0.16, 0.20, 0.28]);
+    for (let i = 0; i < n; i++) {
+      const col = i % 3;
+      const row = Math.floor(i / 3) % 2;
+      const layer = Math.floor(i / 6);
+      const px = baseX + (col - 1) * 0.56;
+      const pz = baseZ + (row - 0.5) * 0.62;
+      const py = 0.24 + layer * 0.38;
+      const warn = layer >= 2 ? [0.95, 0.30, 0.26] : [0.96, 0.68, 0.18];
+      this._draw(this.meshes.box, px, py, pz, 0, 0.44, 0.32, 0.44, warn, layer >= 2 ? 0.28 : 0.12);
+    }
+  }
+
+  _drawConveyor(x1, x2, z, speedFactor = 1.0, itemRgb = [0.35, 0.82, 0.98]) {
+    const cx = (x1 + x2) * 0.5;
+    const len = Math.abs(x2 - x1);
+    this._draw(this.meshes.box, cx, 0.42, z, 0, len, 0.14, 0.68, [0.15, 0.20, 0.28]);
+    if (speedFactor > 0.04) {
+      const items = Math.max(2, Math.round(len * 0.65));
+      for (let i = 0; i < items; i++) {
+        const t = ((this.time * 0.34 * speedFactor + i / items) % 1);
+        const ix = x1 + (x2 - x1) * t;
+        this._draw(this.meshes.box, ix, 0.64, z, 0, 0.36, 0.28, 0.36, itemRgb, 0.26);
+      }
+    }
+  }
+
+  _drawBar3D(x, z, height, width, depth, rgb, em = 0.18) {
+    const h = Math.max(0.15, Math.abs(height));
+    const y = height >= 0 ? h * 0.5 : 0.1;
+    this._draw(this.meshes.box, x, y, z, 0, width, h, depth, rgb, em);
+  }
+
+  _drawTag(ctx, wx, wy, wz, text, bg = 'rgba(10,18,34,0.90)', border = '#38bdf8', color = '#f1f6ff') {
+    const p = Mat4.project(wx, wy, wz, this.viewProj, this.lastW, this.lastH);
+    if (!p || p.depth < -1 || p.depth > 1) return;
+    ctx.save();
+    ctx.font = '700 11.5px "Hiragino Kaku Gothic ProN","Yu Gothic UI","Meiryo",sans-serif';
+    const tw = ctx.measureText(text).width + 14;
+    const th = 22;
+    const x = Math.round(p.sx - tw / 2);
+    const y = Math.round(p.sy - th / 2);
+    ctx.fillStyle = bg;
+    ctx.strokeStyle = border;
+    ctx.lineWidth = 1.3;
+    ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect(x, y, tw, th, 6);
+    else ctx.rect(x, y, tw, th);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = color;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(text, p.sx, p.sy + 0.5);
+    ctx.restore();
+  }
+
+  renderScene(labId, state, computed, dtSec = 0.016) {
+    this.resize();
+    if (!this.paused) this.time += dtSec;
+
+    if (this.use2D || !this.gl) {
+      this._render2DFallback(labId, state, computed);
+      return;
+    }
+
+    const gl = this.gl;
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.useProgram(this.prog);
+    this._updateCamera();
+
+    // Factory floor
+    this._draw(this.meshes.box, 0, -0.06, 0, 0, 32, 0.12, 22, [0.06, 0.10, 0.17], 0.0, 1.0);
+
+    const ctx = this.hudCtx;
+    if (ctx) ctx.clearRect(0, 0, this.lastW, this.lastH);
+
+    // =========================================================================
+    // LAB 01: 工場A（利益率20%） vs 工場B（利益額300万） 3Dデュアル工場＋利益タワー
+    // =========================================================================
+    if (labId === '01') {
+      // Factory A (Left, z=-2.2 -> compact high-margin factory)
+      this._draw(this.meshes.box, -5.8, 0.02, 0.8, 0, 9.6, 0.04, 10.5, [0.08, 0.18, 0.28]);
+      this._drawMachine3D(-8.2, 1.8, 'cnc', true, [0.22, 0.74, 0.97], 0.88);
+      this._drawMachine3D(-3.4, 1.8, 'pack', true, [0.22, 0.74, 0.97], 0.88);
+      this._drawConveyor(-7.1, -4.5, 1.8, Math.max(0.3, computed.A.sales / 1500), [0.22, 0.74, 0.97]);
+      this._drawWorker3D(-8.2, 3.6, [0.22, 0.74, 0.97], [0.22, 0.74, 0.97], this.time, true, false);
+      this._drawWorker3D(-3.4, 3.6, [0.22, 0.74, 0.97], [0.22, 0.74, 0.97], this.time + 1.2, true, false);
+
+      // 3D Financial Towers behind Factory A
+      const sScale = 1 / 420;
+      const hSalesA = Math.min(6.5, Math.max(0.25, computed.A.sales * sScale));
+      const hCostA  = Math.min(6.5, Math.max(0.25, computed.A.cost * sScale));
+      const hProfA  = Math.min(5.5, Math.max(0.25, Math.abs(computed.A.profit) * (1 / 110)));
+      this._drawBar3D(-8.2, -2.5, hSalesA, 1.3, 1.3, [0.22, 0.74, 0.97], 0.16);
+      this._drawBar3D(-5.8, -2.5, hCostA,  1.3, 1.3, [0.42, 0.48, 0.60], 0.10);
+      this._drawBar3D(-3.4, -2.5, hProfA,  1.4, 1.4, computed.A.profit >= 0 ? [0.16, 0.82, 0.56] : [0.94, 0.27, 0.27], 0.38);
+
+      // Factory B (Right -> larger scale factory)
+      this._draw(this.meshes.box, 5.8, 0.02, 0.8, 0, 10.4, 0.04, 10.5, [0.08, 0.22, 0.16]);
+      this._drawMachine3D(2.6, 1.8, 'cnc', true, [0.13, 0.77, 0.37], 0.96);
+      this._drawMachine3D(5.8, 1.8, 'inspect', true, [0.13, 0.77, 0.37], 0.96);
+      this._drawMachine3D(9.0, 1.8, 'pack', true, [0.13, 0.77, 0.37], 0.96);
+      this._drawConveyor(3.7, 4.7, 1.8, Math.max(0.3, computed.B.sales / 1500), [0.13, 0.77, 0.37]);
+      this._drawConveyor(6.9, 7.9, 1.8, Math.max(0.3, computed.B.sales / 1500), [0.13, 0.77, 0.37]);
+      this._drawWorker3D(2.6, 3.6, [0.13, 0.77, 0.37], [0.13, 0.77, 0.37], this.time + 0.4, true, false);
+      this._drawWorker3D(5.8, 3.6, [0.13, 0.77, 0.37], [0.13, 0.77, 0.37], this.time + 1.5, true, false);
+      this._drawWorker3D(9.0, 3.6, [0.13, 0.77, 0.37], [0.13, 0.77, 0.37], this.time + 2.3, true, false);
+
+      // 3D Financial Towers behind Factory B
+      const hSalesB = Math.min(6.5, Math.max(0.25, computed.B.sales * sScale));
+      const hCostB  = Math.min(6.5, Math.max(0.25, computed.B.cost * sScale));
+      const hProfB  = Math.min(5.5, Math.max(0.25, Math.abs(computed.B.profit) * (1 / 110)));
+      this._drawBar3D(3.2, -2.5, hSalesB, 1.3, 1.3, [0.13, 0.77, 0.37], 0.16);
+      this._drawBar3D(5.8, -2.5, hCostB,  1.3, 1.3, [0.42, 0.48, 0.60], 0.10);
+      this._drawBar3D(8.4, -2.5, hProfB,  1.4, 1.4, computed.B.profit >= 0 ? [0.96, 0.72, 0.14] : [0.94, 0.27, 0.27], 0.42);
+
+      if (ctx) {
+        this._drawTag(ctx, -5.8, 4.9, 2.2, `工場A：利益率 ${computed.A.margin.toFixed(1)}% ／ 利益額 ${Math.round(computed.A.profit)}万円`, 'rgba(10,20,38,0.92)', '#38bdf8');
+        this._drawTag(ctx,  5.8, 4.9, 2.2, `工場B：利益率 ${computed.B.margin.toFixed(1)}% ／ 利益額 ${Math.round(computed.B.profit)}万円`, 'rgba(10,26,20,0.92)', '#22c55e');
+        this._drawTag(ctx, -3.4, hProfA + 0.7, -2.5, `利益A ${Math.round(computed.A.profit)}万`, 'rgba(10,20,38,0.88)', computed.A.profit >= 0 ? '#34d399' : '#ef4444');
+        this._drawTag(ctx,  8.4, hProfB + 0.7, -2.5, `利益B ${Math.round(computed.B.profit)}万`, 'rgba(10,20,38,0.88)', computed.B.profit >= 0 ? '#f59e0b' : '#ef4444');
+      }
+    }
+
+    // =========================================================================
+    // LAB 02: 設備100%稼働の罠（3工程直列＋仕掛品3D積み上げ）
+    // =========================================================================
+    else if (labId === '02') {
+      const showA = state.policy !== 'B';
+      const showB = state.policy !== 'A';
+      if (showA) {
+        const zA = showB ? -3.4 : 0;
+        this._draw(this.meshes.box, 0, 0.02, zA, 0, 22, 0.04, 5.2, [0.08, 0.16, 0.26]);
+        this._drawMachine3D(-7.5, zA, 'cnc', true, [0.22, 0.74, 0.97]);
+        this._drawConveyor(-6.2, -3.7, zA, 1.45);
+        this._drawWipStack3D(-2.5, zA, Math.min(28, computed.A.wipPerHr * 0.45 + (computed.A.wipPerHr > 0 ? 4 : 0)));
+        this._drawMachine3D(0.8, zA, 'inspect', true, computed.A.wipPerHr > 0 ? [0.95, 0.30, 0.28] : [0.13, 0.77, 0.37]);
+        this._drawConveyor(2.1, 6.0, zA, 0.9);
+        this._drawMachine3D(7.5, zA, 'pack', true, [0.22, 0.74, 0.97]);
+        if (ctx) {
+          this._drawTag(ctx, -7.5, 2.9, zA, `工場A 加工 (${computed.A.utilMach.toFixed(0)}%)`, 'rgba(15,23,42,0.9)', '#38bdf8');
+          this._drawTag(ctx, -2.5, 2.7, zA, `仕掛品 +${Math.round(computed.A.wipPerHr)}個/時`, computed.A.wipPerHr > 0 ? 'rgba(127,29,29,0.92)' : 'rgba(15,23,42,0.85)', computed.A.wipPerHr > 0 ? '#ef4444' : '#38bdf8');
+          this._drawTag(ctx, 0.8, 2.9, zA, `検査 (${state.inspCap}個/時)`, 'rgba(15,23,42,0.9)', '#f59e0b');
+          this._drawTag(ctx, 7.5, 2.9, zA, `梱包・出荷 ${Math.round(computed.A.shipPerHr)}個/時`, 'rgba(15,23,42,0.9)', '#38bdf8');
+        }
+      }
+      if (showB) {
+        const zB = showA ? 3.4 : 0;
+        this._draw(this.meshes.box, 0, 0.02, zB, 0, 22, 0.04, 5.2, [0.08, 0.20, 0.16]);
+        this._drawMachine3D(-7.5, zB, 'cnc', true, [0.13, 0.77, 0.37]);
+        this._drawConveyor(-6.2, -3.7, zB, 0.85, [0.13, 0.77, 0.37]);
+        this._drawWipStack3D(-2.5, zB, Math.min(28, computed.B.wipPerHr * 0.45));
+        this._drawMachine3D(0.8, zB, 'inspect', true, [0.13, 0.77, 0.37]);
+        this._drawConveyor(2.1, 6.0, zB, 0.85, [0.13, 0.77, 0.37]);
+        this._drawMachine3D(7.5, zB, 'pack', true, [0.13, 0.77, 0.37]);
+        if (ctx) {
+          this._drawTag(ctx, -7.5, 2.9, zB, `工場B 加工 (${computed.B.utilMach.toFixed(0)}%・同期)`, 'rgba(6,40,28,0.92)', '#22c55e');
+          this._drawTag(ctx, -2.5, 2.2, zB, `仕掛品 ${Math.round(computed.B.wipPerHr)}個/時`, 'rgba(6,40,28,0.92)', '#22c55e');
+          this._drawTag(ctx, 7.5, 2.9, zB, `出荷 ${Math.round(computed.B.shipPerHr)}個/時`, 'rgba(6,40,28,0.92)', '#22c55e');
+        }
+      }
+    }
+
+    // =========================================================================
+    // LAB 03: 忙しい人と暇な人がいる工場（9人のリアルタイム再配置）
+    // =========================================================================
+    else if (labId === '03') {
+      const stages = [
+        { name: '加工', x: -7.5, type: 'cnc', count: state.mach, st: computed.stages[0] },
+        { name: '検査', x: 0.0,  type: 'inspect', count: state.insp, st: computed.stages[1] },
+        { name: '梱包', x: 7.5,  type: 'pack', count: state.pack, st: computed.stages[2] }
+      ];
+      this._drawConveyor(-5.8, -1.7, -1.5, computed.factoryCap / 75);
+      this._drawConveyor(1.7, 5.8, -1.5, computed.factoryCap / 75);
+      if (computed.stages[0].cap > computed.stages[1].cap) {
+        this._drawWipStack3D(-3.7, -1.5, Math.min(20, (computed.stages[0].cap - computed.stages[1].cap) * 0.32));
+      }
+      stages.forEach((sg, sIdx) => {
+        const isBn = sg.st.isBottleneck;
+        const statusRgb = isBn ? [0.95, 0.28, 0.26] : (sg.st.util < 75 ? [0.96, 0.72, 0.16] : [0.13, 0.77, 0.37]);
+        this._drawMachine3D(sg.x, -1.5, sg.type, true, statusRgb);
+        for (let i = 0; i < sg.count; i++) {
+          const row = Math.floor(i / 3);
+          const col = i % 3;
+          const wx = sg.x + (col - Math.min(2, sg.count - 1) * 0.5) * 1.4;
+          const wz = 1.6 + row * 1.6;
+          const working = sg.st.util > 65 || (i < Math.ceil(sg.count * sg.st.util / 100));
+          const ring = isBn ? [0.95, 0.28, 0.26] : (working ? [0.13, 0.77, 0.37] : [0.96, 0.72, 0.16]);
+          const helmet = isBn ? [0.95, 0.35, 0.25] : (working ? [0.22, 0.74, 0.97] : [0.85, 0.78, 0.22]);
+          this._drawWorker3D(wx, wz, helmet, ring, this.time + i * 0.8 + sIdx, working, false);
+        }
+        if (ctx) {
+          const statusLabel = isBn ? '🔥 ボトルネック(超多忙)' : (sg.st.statusText || '適正');
+          this._drawTag(ctx, sg.x, 2.9, -1.5, `${sg.name} ${sg.count}人 (${sg.st.cap}個/時) ${statusLabel}`, isBn ? 'rgba(127,29,29,0.92)' : 'rgba(15,23,42,0.9)', isBn ? '#ef4444' : '#38bdf8');
+        }
+      });
+    }
+
+    // =========================================================================
+    // LAB 04: 多能工化の経済価値（工場A単能工 vs 工場B多能工・応援移動）
+    // =========================================================================
+    else if (labId === '04') {
+      const drawFactoryRow = (zOff, facData, label, colHex, isB) => {
+        const xs = [-6.8, 0.0, 6.8];
+        const types = ['cnc', 'inspect', 'pack'];
+        this._draw(this.meshes.box, 0, 0.02, zOff, 0, 21.5, 0.04, 5.4, isB ? [0.08, 0.20, 0.16] : [0.08, 0.15, 0.24]);
+        this._drawConveyor(-5.4, -1.4, zOff - 0.8, facData.output / 75, isB ? [0.13, 0.77, 0.37] : [0.22, 0.74, 0.97]);
+        this._drawConveyor(1.4, 5.4, zOff - 0.8, facData.output / 75, isB ? [0.13, 0.77, 0.37] : [0.22, 0.74, 0.97]);
+        if (facData.wipPile > 0) this._drawWipStack3D(-3.4, zOff - 0.8, Math.min(18, facData.wipPile * 0.4));
+        xs.forEach((x, idx) => {
+          const ok = facData.stageCaps[idx] >= computed.demand * 0.85;
+          this._drawMachine3D(x, zOff - 0.8, types[idx], true, ok ? [0.13, 0.77, 0.37] : [0.95, 0.30, 0.28], 0.9);
+        });
+        facData.workers.forEach((w, idx) => {
+          const stIdx = w.activeStage;
+          const bx = xs[stIdx] + ((idx % 3) - 1) * 1.1;
+          const bz = zOff + 1.55;
+          const ring = w.absent ? [0.95, 0.25, 0.25] : (w.isSupporting ? [0.15, 0.88, 0.95] : (w.isMulti ? [0.13, 0.77, 0.37] : [0.22, 0.74, 0.97]));
+          const helmet = w.absent ? [0.4, 0.4, 0.45] : (w.isSupporting ? [0.15, 0.90, 0.98] : (w.isMulti ? [0.22, 0.85, 0.45] : [0.30, 0.65, 0.95]));
+          this._drawWorker3D(bx, bz, helmet, ring, this.time + idx * 0.7, !w.absent, w.isSupporting, w.absent);
+          if (w.isSupporting && ctx) {
+            const p1 = Mat4.project(xs[w.homeStage], 1.7, bz, this.viewProj, this.lastW, this.lastH);
+            const p2 = Mat4.project(bx, 1.7, bz, this.viewProj, this.lastW, this.lastH);
+            if (p1 && p2) {
+              ctx.save();
+              ctx.strokeStyle = '#38bdf8';
+              ctx.lineWidth = 2.6;
+              ctx.setLineDash([5, 4]);
+              ctx.beginPath();
+              ctx.moveTo(p1.sx, p1.sy);
+              ctx.quadraticCurveTo((p1.sx + p2.sx) / 2, Math.min(p1.sy, p2.sy) - 36, p2.sx, p2.sy);
+              ctx.stroke();
+              ctx.restore();
+            }
+          }
+        });
+        if (ctx) {
+          this._drawTag(ctx, -9.2, 2.7, zOff, `${label}：生産 ${Math.round(facData.output)}個/時 (多能工 ${facData.actualMultiRate.toFixed(0)}%)`, 'rgba(15,23,42,0.92)', colHex);
+        }
+      };
+      drawFactoryRow(-3.6, computed.A, '工場A 単能工', '#38bdf8', false);
+      drawFactoryRow(3.6, computed.B, '工場B 多能工', '#22c55e', true);
+    }
+
+    // =========================================================================
+    // LAB 05: 人財教育はコストか投資か（3D研修センター＋現場ライン＋累積損益3Dバー）
+    // =========================================================================
+    else if (labId === '05') {
+      // Left: Training Room (3D Dojo)
+      this._draw(this.meshes.box, -7.2, 0.02, 1.6, 0, 7.6, 0.04, 7.2, [0.16, 0.14, 0.28]);
+      this._draw(this.meshes.box, -7.2, 1.35, -1.6, 0, 5.2, 2.2, 0.18, [0.18, 0.28, 0.45], 0.18); // Whiteboard
+      this._draw(this.meshes.box, -7.2, 0.65, 1.4, 0, 3.8, 0.14, 1.2, [0.28, 0.36, 0.50]); // Desk
+      this._drawWorker3D(-7.2, -0.5, [0.96, 0.72, 0.14], [0.96, 0.72, 0.14], this.time, true, false); // Instructor
+      const trainees = Math.min(4, Math.max(1, Math.round(state.trainHours / 15)));
+      for (let i = 0; i < trainees; i++) {
+        this._drawWorker3D(-8.5 + i * 0.9, 2.4, [0.22, 0.74, 0.97], [0.22, 0.74, 0.97], this.time + i, true, false);
+      }
+
+      // Right: Upgraded Production Line
+      this._draw(this.meshes.box, 4.5, 0.02, 1.6, 0, 12.2, 0.04, 7.2, [0.08, 0.20, 0.18]);
+      const lineSpeed = Math.max(0.4, 0.7 + state.monthlyGain / 20);
+      this._drawMachine3D(0.5, 1.2, 'cnc', true, [0.13, 0.77, 0.37], 0.9);
+      this._drawMachine3D(4.5, 1.2, 'inspect', true, [0.13, 0.77, 0.37], 0.9);
+      this._drawMachine3D(8.5, 1.2, 'pack', true, [0.13, 0.77, 0.37], 0.9);
+      this._drawConveyor(1.7, 3.3, 1.2, lineSpeed, [0.13, 0.77, 0.37]);
+      this._drawConveyor(5.7, 7.3, 1.2, lineSpeed, [0.13, 0.77, 0.37]);
+      this._drawWorker3D(0.5, 3.2, [0.13, 0.85, 0.45], [0.13, 0.85, 0.45], this.time, true, false);
+      this._drawWorker3D(4.5, 3.2, [0.13, 0.85, 0.45], [0.13, 0.85, 0.45], this.time + 1, true, false);
+      this._drawWorker3D(8.5, 3.2, [0.13, 0.85, 0.45], [0.13, 0.85, 0.45], this.time + 2, true, false);
+
+      // Back: 3D Cumulative Profit Timeline Bars (1..12 or sampled horizon)
+      const bars = computed.series.slice(0, Math.min(12, computed.series.length));
+      const maxAbs = Math.max(40, ...bars.map(b => Math.abs(b.cumDiff)));
+      bars.forEach((b, idx) => {
+        const bx = -9.5 + idx * 1.72;
+        const h = Math.max(0.22, (Math.abs(b.cumDiff) / maxAbs) * 4.5);
+        const isPos = b.cumDiff >= 0;
+        const isPayback = computed.paybackMonth === b.month;
+        const rgb = isPayback ? [0.96, 0.75, 0.14] : (isPos ? [0.13, 0.77, 0.37] : [0.94, 0.28, 0.28]);
+        this._drawBar3D(bx, -4.5, h, 1.05, 1.05, rgb, isPayback ? 0.55 : 0.24);
+      });
+
+      if (ctx) {
+        this._drawTag(ctx, -7.2, 3.3, 1.4, `人財教育（初月負担 −${computed.initialBurden}万円）`, 'rgba(28,18,48,0.92)', '#a78bfa');
+        this._drawTag(ctx,  4.5, 3.3, 1.2, `教育後の現場ライン（月+${state.monthlyGain}万円改善）`, 'rgba(6,40,28,0.92)', '#22c55e');
+        const pbText = computed.paybackMonth ? `損益逆転：${computed.paybackMonth}カ月目（最終累積 ${computed.finalDiff >= 0 ? '+' : ''}${Math.round(computed.finalDiff)}万円）` : '期間内に回収不可';
+        this._drawTag(ctx, 0, 5.2, -4.5, pbText, 'rgba(15,23,42,0.92)', computed.paybackMonth ? '#f59e0b' : '#ef4444');
+      }
+    }
+
+    // =========================================================================
+    // LAB 06: 社員1人が生み出す価値（3D価値創造フロア＆お金の流れタワー）
+    // =========================================================================
+    else if (labId === '06') {
+      // Left: External Purchase Dock (材料搬入)
+      this._draw(this.meshes.box, -8.5, 0.02, 0, 0, 5.2, 0.04, 10.5, [0.14, 0.16, 0.22]);
+      const hExt = Math.min(5.2, Math.max(0.3, (computed.externalCost / Math.max(100, computed.sales)) * 5.2));
+      this._drawBar3D(-8.5, -2.2, hExt, 2.2, 2.2, [0.46, 0.52, 0.64], 0.12);
+
+      // Center: Value Creation Floor with N 3D Workers
+      this._draw(this.meshes.box, 0, 0.02, 0, 0, 9.8, 0.04, 10.5, [0.08, 0.19, 0.26]);
+      this._drawConveyor(-6.0, -2.5, 0.0, 1.0, [0.58, 0.64, 0.74]);
+      this._drawConveyor(2.5, 6.0, 0.0, 1.2, [0.13, 0.85, 0.52]);
+      const visWorkers = Math.min(15, Math.max(1, Math.round(state.employees)));
+      for (let i = 0; i < visWorkers; i++) {
+        const col = i % 5;
+        const row = Math.floor(i / 5);
+        const wx = -3.2 + col * 1.6;
+        const wz = -2.2 + row * 2.2;
+        this._drawWorker3D(wx, wz, [0.22, 0.74, 0.97], [0.13, 0.77, 0.37], this.time + i * 0.5, true, false);
+      }
+
+      // Right: Value Added Allocation Towers (人件費 / その他内部費用 / 利益)
+      this._draw(this.meshes.box, 8.6, 0.02, 0, 0, 6.2, 0.04, 10.5, [0.08, 0.20, 0.16]);
+      const scaleV = 5.4 / Math.max(100, computed.sales);
+      const hLabor = Math.min(5.5, Math.max(0.25, computed.laborCost * scaleV));
+      const hOther = Math.min(5.5, Math.max(0.2, computed.otherInternal * scaleV));
+      const hProf  = Math.min(5.5, Math.max(0.25, Math.abs(computed.profit) * scaleV));
+      this._drawBar3D(7.2, -2.6, hLabor, 1.8, 1.8, [0.22, 0.74, 0.97], 0.24);
+      this._drawBar3D(9.6, -2.6, hOther, 1.4, 1.4, [0.60, 0.50, 0.82], 0.18);
+      this._drawBar3D(8.4,  2.2, hProf,  2.2, 2.2, computed.profit >= 0 ? [0.13, 0.82, 0.42] : [0.94, 0.28, 0.28], 0.42);
+
+      if (ctx) {
+        this._drawTag(ctx, -8.5, hExt + 0.9, -2.2, `外部購入 ${Math.round(computed.externalCost)}万`, 'rgba(15,23,42,0.9)', '#94a3b8');
+        this._drawTag(ctx,  0.0, 3.6, 0.0, `社員 ${state.employees}人 → 付加価値 ${Math.round(computed.valueAdded)}万（1人 ${computed.vaPerEmp.toFixed(1)}万）`, 'rgba(10,20,38,0.92)', '#38bdf8');
+        this._drawTag(ctx,  7.2, hLabor + 0.9, -2.6, `人件費 ${Math.round(computed.laborCost)}万 (分配率${computed.laborShare.toFixed(0)}%)`, 'rgba(15,23,42,0.9)', '#38bdf8');
+        this._drawTag(ctx,  8.4, hProf + 0.9,  2.2, `利益 ${Math.round(computed.profit)}万（1人 ${computed.profitPerEmp.toFixed(1)}万）`, 'rgba(6,40,28,0.92)', computed.profit >= 0 ? '#22c55e' : '#ef4444');
+      }
+    }
+
+    // =========================================================================
+    // LAB 07: 自動化すれば儲かるか？（工場A人手ライン vs 工場Bロボットセル＋回収柱）
+    // =========================================================================
+    else if (labId === '07') {
+      this._draw(this.meshes.box, -6.2, 0.02, 0, 0, 10.2, 0.04, 9.2, [0.08, 0.16, 0.26]);
+      this._drawMachine3D(-7.5, -1.2, 'cnc', true, [0.22, 0.74, 0.97]);
+      this._drawConveyor(-6.0, -3.2, -1.2, 0.9);
+      for (let i = 0; i < 4; i++) {
+        this._drawWorker3D(-8.5 + i * 1.5, 2.2, [0.22, 0.74, 0.97], [0.22, 0.74, 0.97], this.time + i * 0.9, true, false);
+      }
+
+      this._draw(this.meshes.box, 6.2, 0.02, 0, 0, 10.6, 0.04, 9.2, [0.08, 0.21, 0.16]);
+      const netPos = computed.netMonthly > 0;
+      this._drawMachine3D(5.2, -0.8, 'robot', true, netPos ? [0.13, 0.77, 0.37] : [0.95, 0.30, 0.28], 1.1);
+      this._drawConveyor(6.8, 9.8, -0.8, 1.35, [0.13, 0.77, 0.37]);
+      this._drawWorker3D(3.0, 2.5, [0.13, 0.77, 0.37], [0.13, 0.77, 0.37], this.time, true, false);
+
+      // 3D Payback / Capex visual pillar
+      const hCap = Math.min(5.0, Math.max(0.4, state.capex / 240));
+      this._drawBar3D(9.2, 2.2, hCap, 1.5, 1.5, netPos ? [0.96, 0.72, 0.14] : [0.94, 0.28, 0.28], 0.32);
+
+      if (ctx) {
+        this._drawTag(ctx, -6.2, 3.0, -1.2, `工場A：現行ライン（人手中心）`, 'rgba(15,23,42,0.92)', '#38bdf8');
+        const pb = computed.paybackMonths !== null ? `回収 ${computed.paybackMonths.toFixed(1)}カ月` : '回収不可！';
+        this._drawTag(ctx, 5.2, 3.4, -0.8, `工場B：自動化セル（投資${state.capex}万 ／ ${pb}）`, netPos ? 'rgba(6,40,28,0.92)' : 'rgba(127,29,29,0.92)', netPos ? '#22c55e' : '#ef4444');
+        this._drawTag(ctx, 9.2, hCap + 0.8, 2.2, `月間正味 ${computed.netMonthly >= 0 ? '+' : ''}${computed.netMonthly}万`, 'rgba(15,23,42,0.9)', netPos ? '#f59e0b' : '#ef4444');
+      }
+    }
+
+    // =========================================================================
+    // LAB 08: 管理職は何を最大化すべきか？（3工場A/B/C 横並び3D比較）
+    // =========================================================================
+    else if (labId === '08') {
+      const configs = [
+        { x: -8.6, data: computed.A, pad: [0.08, 0.18, 0.28], rgb: [0.22, 0.74, 0.97], hex: '#38bdf8', workers: 4, equip: 'cnc' },
+        { x:  0.0, data: computed.B, pad: [0.08, 0.22, 0.16], rgb: [0.13, 0.77, 0.37], hex: '#22c55e', workers: 6, equip: 'inspect' },
+        { x:  8.6, data: computed.C, pad: [0.22, 0.16, 0.08], rgb: [0.96, 0.62, 0.08], hex: '#f59e0b', workers: 5, equip: 'robot' }
+      ];
+      const maxProf = Math.max(200, ...configs.map(f => Math.abs(f.data.profit)));
+      configs.forEach((f, idx) => {
+        const isLeader = computed.leader && computed.leader.key === f.data.key;
+        this._draw(this.meshes.box, f.x, 0.02, 0.4, 0, 7.6, 0.04, 11.2, f.pad, isLeader ? 0.18 : 0.0);
+        this._drawMachine3D(f.x - 1.4, -0.5, f.equip, true, f.rgb, 0.85);
+        this._drawMachine3D(f.x + 1.4, -0.5, 'pack', true, f.rgb, 0.85);
+        this._drawConveyor(f.x - 0.3, f.x + 0.3, -0.5, Math.max(0.3, state.demandPct / 100), f.rgb);
+        for (let i = 0; i < f.workers; i++) {
+          const col = i % 3;
+          const row = Math.floor(i / 3);
+          this._drawWorker3D(f.x + (col - 1) * 1.6, 2.0 + row * 1.6, f.rgb, f.rgb, this.time + i * 0.6 + idx, true, false);
+        }
+        // 3D Profit Pillar at back of each factory
+        const hP = Math.min(5.2, Math.max(0.3, (Math.abs(f.data.profit) / maxProf) * 4.8));
+        this._drawBar3D(f.x, -3.6, hP, 1.8, 1.8, f.data.profit >= 0 ? f.rgb : [0.94, 0.28, 0.28], isLeader ? 0.48 : 0.18);
+
+        if (ctx) {
+          const crown = isLeader ? '★ ' : '';
+          this._drawTag(ctx, f.x, hP + 1.0, -3.6, `${crown}${f.data.name}：利益${Math.round(f.data.profit)}万 / 率${f.data.margin.toFixed(1)}%`, 'rgba(15,23,42,0.94)', isLeader ? '#fde047' : f.hex);
+          this._drawTag(ctx, f.x, 2.7, 3.6, `${f.data.staff}人・1人利益 ${f.data.profitPerEmp.toFixed(1)}万`, 'rgba(15,23,42,0.88)', f.hex);
+        }
+      });
+    }
+  }
+
+  _render2DFallback(labId, state, computed) {
+    const ctx = this.hudCtx;
+    if (!ctx) return;
+    const W = this.lastW, H = this.lastH;
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = '#091224';
+    ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = 'rgba(56,189,248,0.12)';
+    for (let x = 0; x < W; x += 40) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+    for (let y = 0; y < H; y += 40) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+    ctx.fillStyle = '#38bdf8';
+    ctx.font = '700 13px sans-serif';
+    ctx.fillText(`LAB ${labId} — 2D工場リアルタイム表示（WebGL非対応端末フォールバック）`, 18, 28);
+    ctx.fillStyle = '#e2e8f0';
+    ctx.font = '600 12px sans-serif';
+    ctx.fillText('操作パネルの条件変更と連動して工場フローと経営指標を更新しています。', 18, 52);
+  }
+}
+
+/* ============================================================================
+ * v4_labs_data.js
+ * WORKFORCE STUDIO 3D V4.0 — MANAGEMENT LAB EDITION
+ * Complete independent mathematical models, presets, dynamic Japanese
+ * explanation engines, glossaries, and note export formatters for LAB 01 - 08.
+ * ============================================================================ */
+
+const V4_LAB_META = [
+  { id: '01', noteNo: '第3回', short: '利益率 vs 利益額', has3D: true,
+    question: '利益率20％と利益率15％、どちらが優秀なのか？',
+    learn: '利益率の最大化と利益額の最大化は必ずしも一致しないことを体験します。' },
+  { id: '02', noteNo: '第4回', short: '設備稼働率100%の罠', has3D: true,
+    question: '設備を100％稼働させることは正しいのか？',
+    learn: '設備稼働率の最大化と有効活用の違い、過剰生産・仕掛在庫・ボトルネックを学びます。' },
+  { id: '03', noteNo: '第5回', short: '忙しさと全体生産性', has3D: true,
+    question: '忙しい人と暇な人がいる工場は、何が問題なのか？',
+    learn: '個人の忙しさと工場全体の生産性の違い、工程間の負荷バランスを学びます。' },
+  { id: '04', noteNo: '第6回', short: '多能工化の経済価値', has3D: true,
+    question: '多能工化は、本当に会社の利益につながるのか？',
+    learn: '多能工化による柔軟な人員配置・欠員対応・応援の経済的価値と限界を体験します。' },
+  { id: '05', noteNo: '第7回', short: '人財教育は投資かコストか', has3D: true,
+    question: '人を教育する時間は、コストなのか、投資なのか？',
+    learn: '人財教育の短期的な負担と長期的な投資回収（損益逆転の仕組み）を学びます。' },
+  { id: '06', noteNo: '第8回', short: '1人が生み出す価値', has3D: true,
+    question: '一人の社員は、会社にいくらの価値を生み出しているのか？',
+    learn: '売上高・付加価値・人件費・利益・労働分配率の違いをお金の流れで理解します。' },
+  { id: '07', noteNo: '第9回', short: '自動化投資と回収期間', has3D: true,
+    question: '自動化すれば、本当に儲かる工場になるのか？',
+    learn: '設備投資・実際に減る人件費・維持費・投資回収期間とキャッシュフローを学びます。' },
+  { id: '08', noteNo: '第10回', short: '管理職の最大化目標', has3D: true,
+    question: '結局、工場の管理職は何を最大化すべきなのか？',
+    learn: '経営指標の相互関係とトレードオフを3工場比較で総合的に理解します。' }
+];
+
+const V4_LABS = {
+  /* ==========================================================================
+   * LAB 01: 利益率20％と利益率15％、どちらが優秀なのか？
+   * ========================================================================== */
+  '01': {
+    defaults: { salesA: 1000, costA: 800, salesB: 2000, costB: 1700 },
+    presets: [
+      { name: '初期比較（率A vs 額B）', state: { salesA: 1000, costA: 800, salesB: 2000, costB: 1700 } },
+      { name: '規模拡大の罠（売上増で赤字）', state: { salesA: 1000, costA: 800, salesB: 2400, costB: 2520 } },
+      { name: '逆転事例（Aの原価改善）', state: { salesA: 1400, costA: 1000, salesB: 2000, costB: 1700 } }
+    ],
+    controls: [
+      { key: 'salesA', label: '工場A：月間売上高', min: 100, max: 3500, step: 50, unit: '万円', cls: 'fac-a' },
+      { key: 'costA',  label: '工場A：月間総費用', min: 100, max: 3500, step: 50, unit: '万円', cls: 'fac-a' },
+      { key: 'salesB', label: '工場B：月間売上高', min: 100, max: 3500, step: 50, unit: '万円', cls: 'fac-b' },
+      { key: 'costB',  label: '工場B：月間総費用', min: 100, max: 3500, step: 50, unit: '万円', cls: 'fac-b' }
+    ],
+    compute(s) {
+      const sA = Math.max(0, Number(s.salesA) || 0);
+      const cA = Math.max(0, Number(s.costA) || 0);
+      const sB = Math.max(0, Number(s.salesB) || 0);
+      const cB = Math.max(0, Number(s.costB) || 0);
+      const profitA = sA - cA;
+      const profitB = sB - cB;
+      const marginA = sA > 0 ? (profitA / sA) * 100 : 0;
+      const marginB = sB > 0 ? (profitB / sB) * 100 : 0;
+      const profitDiff = profitB - profitA; // + means B higher
+      const marginDiff = marginA - marginB; // + means A higher
+      return {
+        A: { sales: sA, cost: cA, profit: profitA, margin: marginA },
+        B: { sales: sB, cost: cB, profit: profitB, margin: marginB },
+        profitDiff,
+        marginDiff,
+        marginWinner: marginA > marginB + 0.05 ? '工場A' : marginB > marginA + 0.05 ? '工場B' : '引き分け',
+        profitWinner: profitA > profitB + 0.5 ? '工場A' : profitB > profitA + 0.5 ? '工場B' : '引き分け'
+      };
+    },
+    spotlight(s, c) {
+      const mWin = c.marginWinner === '引き分け'
+        ? `利益率は両工場とも ${c.A.margin.toFixed(1)}％ で同じです。`
+        : `STEP 1（利益率）：利益率では <b>${c.marginWinner}</b> が優れています（A: ${c.A.margin.toFixed(1)}% vs B: ${c.B.margin.toFixed(1)}%）。`;
+      const absDiff = Math.abs(Math.round(c.profitDiff));
+      const pWin = c.profitWinner === '引き分け'
+        ? `STEP 2（利益額）：利益額も両工場とも ${Math.round(c.A.profit)}万円 で同じです。`
+        : (c.marginWinner !== c.profitWinner && c.marginWinner !== '引き分け')
+          ? `STEP 2（利益額）：しかし、利益額では <b>${c.profitWinner}</b> が <b>${absDiff.toLocaleString()}万円</b> 多く稼いでいます！`
+          : `STEP 2（利益額）：利益額でも <b>${c.profitWinner}</b> が <b>${absDiff.toLocaleString()}万円</b> 上回っています。`;
+      return `<div class="step-1">${mWin}</div><div class="step-2">${pWin}</div>`;
+    },
+    kpis(s, c, baseC) {
+      return [
+        { lbl: '工場A 月間利益額', num: `${Math.round(c.A.profit).toLocaleString()}万円`, sub: `売上${c.A.sales}万 − 費用${c.A.cost}万`, cls: 'fac-a', diff: c.A.profit - baseC.A.profit, unit: '万円' },
+        { lbl: '工場A 利益率', num: `${c.A.margin.toFixed(1)}%`, sub: '利益額 ÷ 売上高', cls: 'fac-a', diff: c.A.margin - baseC.A.margin, unit: 'pt' },
+        { lbl: '工場B 月間利益額', num: `${Math.round(c.B.profit).toLocaleString()}万円`, sub: `売上${c.B.sales}万 − 費用${c.B.cost}万`, cls: 'fac-b', diff: c.B.profit - baseC.B.profit, unit: '万円' },
+        { lbl: '工場B 利益率', num: `${c.B.margin.toFixed(1)}%`, sub: '利益額 ÷ 売上高', cls: 'fac-b', diff: c.B.margin - baseC.B.margin, unit: 'pt' }
+      ];
+    },
+    explain(s, c) {
+      const split = c.marginWinner !== c.profitWinner && c.marginWinner !== '引き分け' && c.profitWinner !== '引き分け';
+      const anyLoss = c.A.profit < 0 || c.B.profit < 0;
+      let what = split
+        ? `利益率は${c.marginWinner}が高い一方で、利益額は${c.profitWinner}が${Math.abs(Math.round(c.profitDiff))}万円多く稼ぐ「逆転現象」が起きています。`
+        : anyLoss
+          ? `${c.A.profit < 0 ? '工場A' : '工場B'}は総費用が売上高を上回り、赤字（利益マイナス）になっています。`
+          : `利益率・利益額ともに${c.profitWinner}が優位（または均衡）になっています。`;
+      let why = `利益率は「売上1円あたりの効率（割合）」、利益額は「実際に会社に残るお金（絶対額）」です。売上規模が異なる場合、割合（利益率）が高くても規模が小さいと利益額は大きくなりません。`;
+      let improved = c.profitWinner !== '引き分け' ? `${c.profitWinner}は月間利益額で+${Math.abs(Math.round(c.profitDiff))}万円の優位を確保しています。` : '両工場の利益額は均衡しています。';
+      let worsened = split
+        ? `${c.profitWinner}は利益額では勝っていますが、費用規模が大きいため利益率では${Math.abs(c.marginDiff).toFixed(1)}ポイント劣っています。`
+        : anyLoss ? '売上が大きくても費用管理が崩れると一気に赤字へ転落します。' : '規模の大きい工場ほど、需要減や原価高騰時のリスク幅も大きくなります。';
+      let caution = '実務では「利益率20%の工場A」と「利益額300万円の工場B」の優劣を利益率だけで決めません。必要な設備投資額（投下資本）、資金繰り、人員数、需要変動リスクを合わせて判断します。';
+      let conclusion = '利益率だけでは経営の優劣は判断できない。利益額、投下資本、資金繰り、成長性、リスクを総合的に見る必要がある。';
+      return { what, why, improved, worsened, caution, conclusion };
+    },
+    glossary: [
+      { term: '利益額（月間利益）', def: '売上高 − 総費用。実際に会社の手元に残るお金の規模を表します。' },
+      { term: '利益率', def: '利益額 ÷ 売上高 × 100。売上に対してどれだけ効率よく利益を残せたかの割合です。' },
+      { term: '投下資本', def: 'その売上や利益を生むために投じた設備や運転資金の総額。同じ利益額でも少ない資本で稼ぐほど資本効率が高いと言えます。' }
+    ],
+    compareTable(s, c) {
+      return [
+        ['項目', '工場A', '工場B', '差分 (B−A)'],
+        ['月間売上高', `${c.A.sales}万円`, `${c.B.sales}万円`, `${c.B.sales - c.A.sales >= 0 ? '+' : ''}${c.B.sales - c.A.sales}万円`],
+        ['月間総費用', `${c.A.cost}万円`, `${c.B.cost}万円`, `${c.B.cost - c.A.cost >= 0 ? '+' : ''}${c.B.cost - c.A.cost}万円`],
+        ['月間利益額', `${c.A.profit}万円`, `${c.B.profit}万円`, `${c.profitDiff >= 0 ? '+' : ''}${c.profitDiff}万円`],
+        ['利益率', `${c.A.margin.toFixed(1)}%`, `${c.B.margin.toFixed(1)}%`, `${(c.B.margin - c.A.margin) >= 0 ? '+' : ''}${(c.B.margin - c.A.margin).toFixed(1)}pt`]
+      ];
+    }
+  },
+
+  /* ==========================================================================
+   * LAB 02: 設備を100％稼働させることは正しいのか？
+   * ========================================================================== */
+  '02': {
+    defaults: { machCap: 100, inspCap: 60, demand: 60, policy: 'compare' },
+    presets: [
+      { name: '初期比較（加工100%稼働の罠）', state: { machCap: 100, inspCap: 60, demand: 60, policy: 'compare' } },
+      { name: '全体最適モード（仕掛品ゼロ）', state: { machCap: 100, inspCap: 60, demand: 60, policy: 'B' } },
+      { name: '需要急減時の過剰生産', state: { machCap: 100, inspCap: 80, demand: 35, policy: 'compare' } }
+    ],
+    controls: [
+      { key: 'machCap', label: '加工設備能力', min: 30, max: 140, step: 5, unit: '個/時' },
+      { key: 'inspCap', label: '検査設備能力', min: 20, max: 120, step: 5, unit: '個/時' },
+      { key: 'demand',  label: '市場需要（販売可能上限）', min: 20, max: 120, step: 5, unit: '個/時' },
+      { key: 'policy',  label: '運転方針・表示切替', type: 'choice', options: [
+        { val: 'compare', text: 'A/B同時比較' },
+        { val: 'A', text: '工場A：稼働率重視' },
+        { val: 'B', text: '工場B：全体最適重視' }
+      ]}
+    ],
+    compute(s) {
+      const packCap = 90;
+      const machCap = Math.max(1, Number(s.machCap) || 100);
+      const inspCap = Math.max(1, Number(s.inspCap) || 60);
+      const demand = Math.max(0, Number(s.demand) || 60);
+      const shiftH = 8;
+      const wipUnitCost = 0.15; // 1,500円/個 (0.15万円)
+      const fgUnitCost = 0.25;  // 2,500円/個 (0.25万円)
+
+      // Factory A: 加工を100%稼働
+      const aMachOut = machCap;
+      const aInspOut = Math.min(aMachOut, inspCap);
+      const aPackOut = Math.min(aInspOut, packCap);
+      const aWipPerHr = Math.max(0, aMachOut - aInspOut) + Math.max(0, aInspOut - aPackOut);
+      const aShipPerHr = Math.min(aPackOut, demand);
+      const aUnsoldPerHr = Math.max(0, aPackOut - demand);
+      const aCashTied = (aWipPerHr * shiftH * wipUnitCost) + (aUnsoldPerHr * shiftH * fgUnitCost);
+
+      // Factory B: 後工程と市場需要に合わせて運転
+      const bTarget = Math.min(machCap, inspCap, packCap, demand);
+      const bWipPerHr = 0;
+      const bShipPerHr = bTarget;
+      const bUnsoldPerHr = 0;
+      const bCashTied = 0;
+
+      return {
+        packCap, demand, shiftH,
+        A: {
+          utilMach: 100,
+          utilInsp: (aInspOut / inspCap) * 100,
+          utilPack: (aPackOut / packCap) * 100,
+          finishedPerHr: aPackOut,
+          wipPerHr: aWipPerHr,
+          wip8h: aWipPerHr * shiftH,
+          shipPerHr: aShipPerHr,
+          unsoldPerHr: aUnsoldPerHr,
+          unsold8h: aUnsoldPerHr * shiftH,
+          cashTied8h: aCashTied
+        },
+        B: {
+          utilMach: (bTarget / machCap) * 100,
+          utilInsp: (bTarget / inspCap) * 100,
+          utilPack: (bTarget / packCap) * 100,
+          finishedPerHr: bTarget,
+          wipPerHr: bWipPerHr,
+          wip8h: 0,
+          shipPerHr: bShipPerHr,
+          unsoldPerHr: bUnsoldPerHr,
+          unsold8h: 0,
+          cashTied8h: bCashTied
+        }
+      };
+    },
+    spotlight(s, c) {
+      return `<div class="step-1">工場A（稼働率重視）：加工稼働率は <b>100%</b> ですが、出荷数は <b>${c.A.shipPerHr}個/時</b>。余剰の仕掛品が <b>+${c.A.wipPerHr}個/時</b> 積み上がります。</div>
+              <div class="step-2">工場B（全体最適重視）：加工稼働率は <b>${c.B.utilMach.toFixed(0)}%</b> に抑えていますが、出荷数は同じ <b>${c.B.shipPerHr}個/時</b> で仕掛品は <b>0個</b> です！</div>`;
+    },
+    kpis(s, c, baseC) {
+      return [
+        { lbl: '工場A 加工稼働率 / 仕掛品', num: `100% / +${c.A.wipPerHr}個/h`, sub: `8時間で仕掛品 ${c.A.wip8h}個 滞留`, cls: c.A.wipPerHr > 0 ? 'bad' : 'fac-a', diff: c.A.wipPerHr - baseC.A.wipPerHr, unit: '個/h', invertGood: true },
+        { lbl: '工場B 加工稼働率 / 仕掛品', num: `${c.B.utilMach.toFixed(0)}% / 0個/h`, sub: '後工程と需要に完全同期', cls: 'fac-b', diff: c.B.utilMach - baseC.B.utilMach, unit: 'pt' },
+        { lbl: '出荷数（販売可能数量）', num: `${c.A.shipPerHr}個/時`, sub: `A・Bとも同じ（需要上限 ${c.demand}個/時）`, cls: 'good', diff: c.A.shipPerHr - baseC.A.shipPerHr, unit: '個/h' },
+        { lbl: '工場A 在庫拘束資金(8h)', num: `${c.A.cashTied8h.toFixed(1)}万円`, sub: `工場Bは 0.0万円（未販売在庫ゼロ）`, cls: c.A.cashTied8h > 0 ? 'warn' : 'good', diff: c.A.cashTied8h - baseC.A.cashTied8h, unit: '万円', invertGood: true }
+      ];
+    },
+    explain(s, c) {
+      const hasWip = c.A.wipPerHr > 0;
+      const hasUnsold = c.A.unsoldPerHr > 0;
+      let what = hasWip
+        ? `工場Aは加工設備を100%動かしたため、検査工程(${s.inspCap}個/時)の処理を超えた ${c.A.wipPerHr}個/時 が仕掛品として滞留しました。一方、工場Bは加工を${c.B.utilMach.toFixed(0)}%に抑え、同じ出荷数(${c.B.shipPerHr}個/時)を在庫ゼロで達成しています。`
+        : `加工能力(${s.machCap}個/時)が後工程以下であるため仕掛品は発生していませんが、${hasUnsold ? `市場需要(${s.demand}個/時)を超えた ${c.A.unsoldPerHr}個/時 が未販売の完成品在庫になっています。` : '工程バランスが取れています。'}`;
+      let why = `工場全体の出荷量は「最も能力が低い工程（ボトルネック）」と「市場需要」の上限を超えられません。前工程だけをフル稼働させても完成品や売上は増えず、仕掛品と資金拘束だけが増えます。`;
+      let improved = `工場Bでは8時間あたりの在庫拘束資金を ${c.A.cashTied8h.toFixed(1)}万円 → 0万円 へ削減し、置き場・運搬・品質不良発見遅れを防いでいます。`;
+      let worsened = `工場Bは「加工設備の稼働率」という見た目上の数値だけは 100% → ${c.B.utilMach.toFixed(0)}% へ下がります。稼働率だけで現場を評価すると、誤って過剰生産を促してしまいます。`;
+      let caution = `ただし実際の製造業では、長い段取り替え、将来の需要急増への備え、固定費回収、供給途絶リスクなどにより、意図的に安全在庫を持つべき場面もあります。無条件に在庫ゼロが正解ではなく、目的ある在庫管理が重要です。`;
+      let conclusion = '設備が動いていることと、会社の利益に貢献していることは同じではない。設備の有効活用とは、必要な製品を必要な量だけ効率的に生産することである。';
+      return { what, why, improved, worsened, caution, conclusion };
+    },
+    glossary: [
+      { term: '設備稼働率（可動率との違い）', def: '設備を実際に動かした時間の割合。売れないモノや仕掛品を作るために動かしても数値は上がってしまいます。' },
+      { term: '仕掛品（WIP）', def: '工程の途中で止まっている作りかけの製品。増えるほど現金が寝て、リードタイムも長くなります。' },
+      { term: 'ボトルネック（制約工程）', def: '工場全体の生産量を最終的に制限している最も能力の低い工程。' }
+    ],
+    compareTable(s, c) {
+      return [
+        ['項目', '工場A（稼働率重視）', '工場B（全体最適重視）'],
+        ['加工設備稼働率', '100.0%', `${c.B.utilMach.toFixed(1)}%`],
+        ['完成品数', `${c.A.finishedPerHr}個/時`, `${c.B.finishedPerHr}個/時`],
+        ['出荷数（販売数）', `${c.A.shipPerHr}個/時`, `${c.B.shipPerHr}個/時`],
+        ['仕掛品増加', `+${c.A.wipPerHr}個/時 (8hで${c.A.wip8h}個)`, '0個/時 (0個)'],
+        ['未販売在庫拘束資金(8h)', `${c.A.cashTied8h.toFixed(1)}万円`, '0.0万円']
+      ];
+    }
+  },
+
+  /* ==========================================================================
+   * LAB 03: 忙しい人と暇な人がいる工場は、何が問題なのか？
+   * ========================================================================== */
+  '03': {
+    defaults: { mach: 4, insp: 2, pack: 3, lockTotal: true },
+    presets: [
+      { name: '初期配置（4・2・3 → 50個/時）', state: { mach: 4, insp: 2, pack: 3, lockTotal: true } },
+      { name: 'バランス改善（3・3・3 → 75個/時！）', state: { mach: 3, insp: 3, pack: 3, lockTotal: true } },
+      { name: '極端な偏り（6・1・2 → 25個/時）', state: { mach: 6, insp: 1, pack: 2, lockTotal: true } }
+    ],
+    controls: [
+      { key: 'mach', label: '加工工程の人員（25個/時・人）', min: 0, max: 9, step: 1, unit: '人', cls: 'fac-a' },
+      { key: 'insp', label: '検査工程の人員（25個/時・人）', min: 0, max: 9, step: 1, unit: '人', cls: 'fac-b' },
+      { key: 'pack', label: '梱包工程の人員（25個/時・人）', min: 0, max: 9, step: 1, unit: '人', cls: 'fac-c' },
+      { key: 'lockTotal', label: '合計9人固定モード（人員移動で比較）', type: 'toggle' }
+    ],
+    compute(s) {
+      const perCap = 25;
+      const demand = 75;
+      const mach = Math.max(0, Math.round(Number(s.mach) || 0));
+      const insp = Math.max(0, Math.round(Number(s.insp) || 0));
+      const pack = Math.max(0, Math.round(Number(s.pack) || 0));
+      const totalStaff = mach + insp + pack;
+      const caps = [mach * perCap, insp * perCap, pack * perCap];
+      const factoryCap = Math.min(...caps);
+      const actualOut = Math.min(factoryCap, demand);
+      const names = ['加工', '検査', '梱包'];
+      const staffs = [mach, insp, pack];
+      const stages = names.map((name, i) => {
+        const cap = caps[i];
+        const util = cap > 0 ? Math.min(100, (actualOut / cap) * 100) : 0;
+        const waitPct = cap > 0 ? Math.max(0, 100 - util) : 100;
+        return { name, staff: staffs[i], cap, util, waitPct, isBottleneck: cap === factoryCap };
+      });
+      const avgUtil = totalStaff > 0
+        ? stages.reduce((sum, st) => sum + st.util * st.staff, 0) / totalStaff
+        : 0;
+      const avgWaitPct = Math.max(0, 100 - avgUtil);
+      const waitMinPerHr = (avgWaitPct / 100) * 60;
+      const perWorkerOut = totalStaff > 0 ? actualOut / totalStaff : 0;
+      const bnNames = stages.filter(st => st.isBottleneck).map(st => st.name).join('・');
+      return { perCap, demand, totalStaff, factoryCap, actualOut, stages, avgUtil, avgWaitPct, waitMinPerHr, perWorkerOut, bnNames };
+    },
+    spotlight(s, c) {
+      if (c.factoryCap >= 75 && c.totalStaff === 9) {
+        return `<div class="step-1">増員ゼロ（合計9人のまま）で、工場全体の生産能力が <b>50個/時 → ${c.factoryCap}個/時（+50%）</b> へ向上しました！</div>
+                <div class="step-2">各工程の能力が揃ったことで、作業者の待機時間も <b>0分/時</b> になっています。</div>`;
+      }
+      return `<div class="step-1">現在のボトルネックは <b>${c.bnNames}</b>（能力 ${c.factoryCap}個/時）です。市場需要75個/時に対して <b>${Math.max(0, 75 - c.actualOut)}個/時</b> の機会損失が出ています。</div>
+              <div class="step-2">加工から検査へ1人移動（3・3・3）すると、人を増やさずにどう変化するか試してみてください。</div>`;
+    },
+    kpis(s, c, baseC) {
+      return [
+        { lbl: '工場全体の生産能力', num: `${c.factoryCap}個/時`, sub: `総人員 ${c.totalStaff}人 ／ 需要 ${c.demand}個/時`, cls: c.factoryCap >= 75 ? 'good' : 'bad', diff: c.factoryCap - baseC.factoryCap, unit: '個/h' },
+        { lbl: '一人当たり生産数', num: `${c.perWorkerOut.toFixed(1)}個/人時`, sub: '全体出荷数 ÷ 総人員', cls: 'fac-a', diff: c.perWorkerOut - baseC.perWorkerOut, unit: '個' },
+        { lbl: '平均作業者稼働率', num: `${c.avgUtil.toFixed(1)}%`, sub: '実効作業時間の割合', cls: 'fac-b', diff: c.avgUtil - baseC.avgUtil, unit: 'pt' },
+        { lbl: '平均待機時間', num: `${c.waitMinPerHr.toFixed(1)}分/時`, sub: `手待ち率 ${c.avgWaitPct.toFixed(1)}%`, cls: c.waitMinPerHr > 5 ? 'warn' : 'good', diff: c.waitMinPerHr - baseC.waitMinPerHr, unit: '分', invertGood: true }
+      ];
+    },
+    explain(s, c) {
+      const balanced = c.stages.every(st => st.cap === c.factoryCap) && c.factoryCap > 0;
+      let what = balanced
+        ? `3工程の能力がすべて ${c.factoryCap}個/時 で揃い、手待ちや後工程待ちが解消されました。`
+        : `「${c.bnNames}」が能力 ${c.factoryCap}個/時 でボトルネックとなり、他工程の作業者に平均 ${c.waitMinPerHr.toFixed(1)}分/時 の待機が発生しています。`;
+      let why = `直列工程の生産能力は「最も人員・能力が不足している工程」で決まります。余裕のある工程の作業者が一生懸命働いても、ボトルネックを通り抜けられないため工場全体の出荷量は増えません。`;
+      let improved = c.factoryCap > 50 ? `初期条件(50個/時)より工場全体の生産能力が +${c.factoryCap - 50}個/時 向上し、1人当たり生産性も ${c.perWorkerOut.toFixed(1)}個/人時 に伸びています。` : '配置を見直すことで増員なしでの改善余地があります。';
+      let worsened = !balanced ? `能力が余っている工程では「後工程待ち」や「製品待ち」が発生し、現場の不公平感や仕掛品滞留の原因になります。` : '全工程の負荷が100%に近づくと、欠勤や設備トラブル時の余裕（バッファ）がなくなる点には注意が必要です。';
+      let caution = `なお、この実験では各作業者が移動先の工程を担当できることを前提としています。実際の工場では教育・資格・スキル制約があるため、次のLAB 04（多能工化）でその現実を検証します。`;
+      let conclusion = 'すべての作業者を忙しくすることが目的ではない。同じ人数でも、工程間の負荷バランスを整えることで工場全体の生産性を大きく向上できる。';
+      return { what, why, improved, worsened, caution, conclusion };
+    },
+    glossary: [
+      { term: 'ラインバランス（編成効率）', def: '各工程の作業負荷を均等に揃えること。偏りが大きいほど手待ちや仕掛品が増えます。' },
+      { term: '後工程待ち / 製品待ち', def: '前工程が作りすぎて置けない待ち（後工程待ち）と、前工程が遅くてモノが来ない待ち（製品待ち）。' },
+      { term: '一人当たり生産数', def: '工場全体の完成品数 ÷ 総人員数。ボトルネック改善で増員なしでも上昇します。' }
+    ],
+    compareTable(s, c) {
+      return [
+        ['工程', '配置人員', '処理能力', '実効稼働率', '待機率'],
+        ...c.stages.map(st => [st.name + (st.isBottleneck ? ' (制約)' : ''), `${st.staff}人`, `${st.cap}個/時`, `${st.util.toFixed(1)}%`, `${st.waitPct.toFixed(1)}%`]),
+        ['工場全体', `${c.totalStaff}人`, `${c.factoryCap}個/時`, `${c.avgUtil.toFixed(1)}%`, `${c.avgWaitPct.toFixed(1)}%`]
+      ];
+    }
+  },
+
+  /* ==========================================================================
+   * LAB 04: 多能工化は、本当に会社の利益につながるのか？
+   * ========================================================================== */
+  '04': {
+    defaults: { multiRate: 67, absentCount: 1, loadMode: 'normal', supportOn: true, demand: 75 },
+    presets: [
+      { name: '検査1名欠勤（A急落 vs B応援維持）', state: { multiRate: 67, absentCount: 1, loadMode: 'normal', supportOn: true, demand: 75 } },
+      { name: '利益が増えない事例（変動なし・教育費負担）', state: { multiRate: 100, absentCount: 0, loadMode: 'normal', supportOn: true, demand: 60 } },
+      { name: '受注急増＋応援ONの柔軟性', state: { multiRate: 78, absentCount: 0, loadMode: 'order_surge', supportOn: true, demand: 90 } }
+    ],
+    controls: [
+      { key: 'multiRate',   label: '工場B：多能工化率（スキルマトリクス連動）', min: 0, max: 100, step: 11, unit: '%', cls: 'fac-b' },
+      { key: 'absentCount', label: '欠勤人数（検査工程中心に発生）', min: 0, max: 3, step: 1, unit: '人' },
+      { key: 'loadMode',    label: '工程負荷・イベント状態', type: 'choice', options: [
+        { val: 'normal', text: '通常運転' },
+        { val: 'insp_heavy', text: '検査負荷増' },
+        { val: 'equip_down', text: '一部設備停止' },
+        { val: 'order_surge', text: '受注量増加' }
+      ]},
+      { key: 'supportOn',   label: '工場B：応援配置をONにする', type: 'toggle' }
+    ],
+    compute(s) {
+      const totalWorkers = 9;
+      const baseStages = [0, 0, 0, 1, 1, 1, 2, 2, 2]; // 加工3, 検査3, 梱包3
+      const perWorkerCap = [25, 25, 25];
+      let demand = Number(s.demand) || 75;
+      if (s.loadMode === 'insp_heavy') perWorkerCap[1] = 17; // 検査負荷増加
+      if (s.loadMode === 'equip_down') perWorkerCap[0] = 18; // 加工設備一部停止
+      if (s.loadMode === 'order_surge') demand = 90;
+
+      const absentCount = Math.max(0, Math.min(3, Math.round(Number(s.absentCount) || 0)));
+      // Absent indices: prioritize inspection (3, 4), then packing (6)
+      const absentIndices = new Set([3, 4, 6].slice(0, absentCount));
+
+      // Exact Skill Matrix for Factory B synchronized 1:1 with multiRate
+      const targetMultiCount = Math.round(totalWorkers * (Math.max(0, Math.min(100, Number(s.multiRate) || 0)) / 100));
+      // Deterministic priority order so multi-skilled workers cover machining/packing -> inspection support
+      const multiOrder = [0, 6, 1, 7, 3, 2, 8, 4, 5];
+      const multiSet = new Set(multiOrder.slice(0, targetMultiCount));
+
+      const buildFactory = (isMultiFactory) => {
+        const workers = baseStages.map((homeStage, idx) => {
+          const isMulti = isMultiFactory && multiSet.has(idx);
+          const skills = [false, false, false];
+          skills[homeStage] = true;
+          if (isMulti) {
+            skills[1] = true; // 検査応援可能
+            skills[(homeStage + 1) % 3] = true; // 隣接工程も可能
+          }
+          return {
+            id: `W${idx + 1}`,
+            name: `作業者${idx + 1}`,
+            homeStage,
+            activeStage: homeStage,
+            absent: absentIndices.has(idx),
+            isMulti,
+            isSupporting: false,
+            skills
+          };
+        });
+
+        // If Factory B and supportOn, relocate available multi-skilled workers from surplus stage to lowest-cap stage
+        const calcCaps = () => [0, 1, 2].map(st => {
+          const cnt = workers.filter(w => !w.absent && w.activeStage === st).length;
+          return cnt * perWorkerCap[st];
+        });
+
+        if (isMultiFactory && s.supportOn) {
+          for (let iter = 0; iter < 4; iter++) {
+            const caps = calcCaps();
+            const minCap = Math.min(...caps);
+            const minSt = caps.indexOf(minCap);
+            // Find a worker in a higher-cap stage who has skill in minSt
+            let bestW = null, bestDonorCap = minCap;
+            for (const w of workers) {
+              if (w.absent || w.activeStage === minSt || !w.skills[minSt]) continue;
+              const donorCap = caps[w.activeStage];
+              if (donorCap - perWorkerCap[w.activeStage] >= minCap && donorCap > bestDonorCap) {
+                bestDonorCap = donorCap;
+                bestW = w;
+              }
+            }
+            if (!bestW) break;
+            bestW.activeStage = minSt;
+            bestW.isSupporting = bestW.activeStage !== bestW.homeStage;
+          }
+        }
+
+        const stageCaps = calcCaps();
+        const cap = Math.min(...stageCaps);
+        const output = Math.min(cap, demand);
+        const baseCap = 75;
+        const dropRate = Math.max(0, ((baseCap - cap) / baseCap) * 100);
+        // Overtime hours per month (20 days) needed to cover demand shortfall (up to 40h/mo)
+        const shortfallPerHr = Math.max(0, demand - output);
+        const overtimeHrsMo = cap > 0 ? Math.min(60, (shortfallPerHr / Math.max(15, cap)) * 160) : 60;
+        const multiCount = workers.filter(w => w.skills.filter(Boolean).length >= 2).length;
+        const actualMultiRate = (multiCount / totalWorkers) * 100;
+        const stageSkillCounts = [0, 1, 2].map(st => workers.filter(w => !w.absent && w.skills[st]).length);
+        // Monthly economic model (万円): margin 0.05万円/個 * 160h - overtime cost 0.4万円/h - training/skill allowance 0.8万円/multi-worker
+        const grossMarginMo = output * 160 * 0.05;
+        const overtimeCostMo = overtimeHrsMo * 0.4;
+        const skillMaintCostMo = multiCount * 0.8;
+        const monthlyProfit = grossMarginMo - overtimeCostMo - skillMaintCostMo - 240; // 240万 base wage/fixed
+        const wipPile = Math.max(0, stageCaps[0] - stageCaps[1]);
+        return { workers, stageCaps, cap, output, dropRate, overtimeHrsMo, multiCount, actualMultiRate, stageSkillCounts, monthlyProfit, skillMaintCostMo, wipPile };
+      };
+
+      const A = buildFactory(false);
+      const B = buildFactory(true);
+      return { totalWorkers, demand, perWorkerCap, A, B, profitDiff: B.monthlyProfit - A.monthlyProfit };
+    },
+    spotlight(s, c) {
+      const diffP = Math.round(c.profitDiff);
+      if (diffP > 2) {
+        return `<div class="step-1">工場A（単能工）は能力が <b>${Math.round(c.A.cap)}個/時</b>（低下率 ${c.A.dropRate.toFixed(0)}%）へ落ち込みました。</div>
+                <div class="step-2">工場B（多能工 ${c.B.actualMultiRate.toFixed(0)}%）は応援配置で <b>${Math.round(c.B.cap)}個/時</b> を維持し、月間利益が <b>+${diffP}万円</b> 上回りました！</div>`;
+      } else if (diffP < -1) {
+        return `<div class="step-1">注目：多能工化率 ${c.B.actualMultiRate.toFixed(0)}% でも、工場Bの利益が <b>${diffP}万円</b> 低下しています！</div>
+                <div class="step-2">欠員や負荷変動がない・需要上限が低い状態では、応援の出番がなく教育維持コスト（${c.B.skillMaintCostMo.toFixed(1)}万円/月）だけがかかります。</div>`;
+      }
+      return `<div class="step-1">現在、工場A（${Math.round(c.A.output)}個/時）と工場B（${Math.round(c.B.output)}個/時）の差は小さい状態です。</div>
+              <div class="step-2">欠勤イベントや工程負荷増を発生させると、多能工化の価値が一気に現れます。</div>`;
+    },
+    kpis(s, c, baseC) {
+      return [
+        { lbl: '工場B 多能工化率', num: `${c.B.actualMultiRate.toFixed(0)}%`, sub: `2工程以上対応 ${c.B.multiCount}/${c.totalWorkers}人（表と一致）`, cls: 'fac-b', diff: c.B.actualMultiRate - baseC.B.actualMultiRate, unit: 'pt' },
+        { lbl: '工場A 生産能力（単能工）', num: `${Math.round(c.A.cap)}個/時`, sub: `低下率 ${c.A.dropRate.toFixed(0)}% ／ 残業 ${c.A.overtimeHrsMo.toFixed(0)}h`, cls: 'fac-a', diff: c.A.cap - baseC.A.cap, unit: '個/h' },
+        { lbl: '工場B 生産能力（多能工）', num: `${Math.round(c.B.cap)}個/時`, sub: `低下率 ${c.B.dropRate.toFixed(0)}% ／ 残業 ${c.B.overtimeHrsMo.toFixed(0)}h`, cls: 'fac-b', diff: c.B.cap - baseC.B.cap, unit: '個/h' },
+        { lbl: '月間利益への影響 (B−A)', num: `${c.profitDiff >= 0 ? '+' : ''}${Math.round(c.profitDiff)}万円`, sub: `A: ${Math.round(c.A.monthlyProfit)}万 vs B: ${Math.round(c.B.monthlyProfit)}万`, cls: c.profitDiff >= 0 ? 'good' : 'warn', diff: c.profitDiff - baseC.profitDiff, unit: '万円' }
+      ];
+    },
+    explain(s, c) {
+      const supportingCnt = c.B.workers.filter(w => w.isSupporting).length;
+      let what = supportingCnt > 0
+        ? `工場Bでは ${supportingCnt}名 の多能工が不足工程へ応援移動し、工場全体の能力低下を ${c.A.dropRate.toFixed(0)}% → ${c.B.dropRate.toFixed(0)}% へ抑え込みました。`
+        : !s.supportOn
+          ? `応援配置がOFFになっているため、せっかく多能工を育てても（${c.B.actualMultiRate.toFixed(0)}%）現場で活かされず工場Aと同じ結果になっています。`
+          : `現在は工程間の偏りや欠勤によるボトルネック差が小さく、応援移動が発生していません。`;
+      let why = `多能工化率＝「2工程以上を担当できる人数 ÷ 総人員数 × 100」です。単能工だけの組織では1人の欠勤が直ちに工場全体の停止につながりますが、多能工がいると余力工程から制約工程へ能力を融通できます。`;
+      let improved = c.profitDiff > 0 ? `工場Bは生産量の維持と残業削減により、工場Aより月間 +${Math.round(c.profitDiff)}万円 の利益改善を実現しました。` : 'スキルマトリクス上、各工程の対応可能人数が増え将来の突発欠勤リスクに備えられています。';
+      let worsened = c.profitDiff <= 0 ? `需要上限(${c.demand}個/時)や設備能力に余裕がない・変動がない条件では、多能工の維持・教育コスト(${c.B.skillMaintCostMo.toFixed(1)}万円/月)が利益をわずかに押し下げます。` : '応援に回った作業者の元工程の余裕は減少します。';
+      let caution = `人数を固定して教育すれば多能工化率は着実に上がりますが、新しく単能工を採用して分母（総作業者数）が増えると一時的に多能工化率は低下します。また、教育しただけでは利益にならず「応援できる運用ルール」が不可欠です。`;
+      let conclusion = '多能工化の価値は、単に一人が複数の作業を覚えることではない。人員や負荷の変化に対応できる組織を作ることにある。需要や設備能力に余裕がなければ利益が増えない場合もある。';
+      return { what, why, improved, worsened, caution, conclusion };
+    },
+    glossary: [
+      { term: '多能工化率', def: '2工程以上を担当できる作業者数 ÷ 総作業者数 × 100。本画面のスキルマトリクスと常に完全一致します。' },
+      { term: 'スキルマトリクス', def: '誰がどの工程を担当できるかを一覧化した表。属人化（1人しかできない工程）を発見できます。' },
+      { term: '応援配置（動的再配置）', def: '欠勤や負荷偏りが起きた際に、余裕のある工程からボトルネック工程へ多能工を移動させる運用。' }
+    ],
+    compareTable(s, c) {
+      return [
+        ['項目', '工場A（単能工）', '工場B（多能工）'],
+        ['多能工化率', `${c.A.actualMultiRate.toFixed(0)}%`, `${c.B.actualMultiRate.toFixed(0)}%`],
+        ['工程別対応可能人数(加/検/梱)', c.A.stageSkillCounts.join(' / ') + '人', c.B.stageSkillCounts.join(' / ') + '人'],
+        ['生産能力', `${Math.round(c.A.cap)}個/時`, `${Math.round(c.B.cap)}個/時`],
+        ['能力低下率', `${c.A.dropRate.toFixed(1)}%`, `${c.B.dropRate.toFixed(1)}%`],
+        ['残業時間(月)', `${c.A.overtimeHrsMo.toFixed(0)}時間`, `${c.B.overtimeHrsMo.toFixed(0)}時間`],
+        ['月間利益(試算)', `${Math.round(c.A.monthlyProfit)}万円`, `${Math.round(c.B.monthlyProfit)}万円`]
+      ];
+    }
+  },
+
+  /* ==========================================================================
+   * LAB 05: 人を教育する時間は、コストなのか、投資なのか？
+   * ========================================================================== */
+  '05': {
+    defaults: { trainHours: 30, directCost: 15, monthlyGain: 10, lagMonths: 1, horizon: 12 },
+    presets: [
+      { name: '標準回収（初月−30万・月+10万 → 4カ月目回収）', state: { trainHours: 30, directCost: 15, monthlyGain: 10, lagMonths: 1, horizon: 12 } },
+      { name: '回収できない教育（効果小・費用大）', state: { trainHours: 40, directCost: 25, monthlyGain: 2, lagMonths: 2, horizon: 12 } },
+      { name: '効果発現遅延（3カ月後から大幅逆転）', state: { trainHours: 30, directCost: 15, monthlyGain: 15, lagMonths: 3, horizon: 18 } }
+    ],
+    controls: [
+      { key: 'trainHours',  label: '教育時間（初月・逸失利益 0.5万円/h）', min: 0, max: 80, step: 5, unit: '時間' },
+      { key: 'directCost',  label: '教育の直接費用（教材・講師等）', min: 0, max: 60, step: 5, unit: '万円' },
+      { key: 'monthlyGain', label: '教育完了後の月間改善効果', min: 0, max: 30, step: 1, unit: '万円/月', cls: 'fac-b' },
+      { key: 'lagMonths',   label: '効果が現れるまでの期間', min: 1, max: 6, step: 1, unit: 'カ月' },
+      { key: 'horizon',     label: 'シミュレーション期間', min: 3, max: 36, step: 1, unit: 'カ月' }
+    ],
+    compute(s) {
+      const trainHours = Math.max(0, Number(s.trainHours) || 0);
+      const directCost = Math.max(0, Number(s.directCost) || 0);
+      const monthlyGain = Math.max(0, Number(s.monthlyGain) || 0);
+      const lagMonths = Math.max(1, Math.round(Number(s.lagMonths) || 1));
+      const horizon = Math.max(1, Math.min(36, Math.round(Number(s.horizon) || 12)));
+
+      const lostProfit = trainHours * 0.5; // 30h * 0.5 = 15万円 -> + directCost 15万円 = 30万円 (NO double counting!)
+      const initialBurden = directCost + lostProfit;
+      const baseMonthlyProfit = 100; // 教育なし工場の基準月間利益 100万円
+
+      const series = [];
+      let cumNoTrain = 0, cumTrain = 0, cumDiff = 0;
+      let paybackMonth = null;
+
+      for (let m = 1; m <= horizon; m++) {
+        const noTrainMo = baseMonthlyProfit;
+        let trainMo = baseMonthlyProfit;
+        if (m === 1) trainMo -= initialBurden;
+        if (m > lagMonths) trainMo += monthlyGain;
+        cumNoTrain += noTrainMo;
+        cumTrain += trainMo;
+        cumDiff = cumTrain - cumNoTrain;
+        if (paybackMonth === null && cumDiff >= 0 && m > 1) {
+          paybackMonth = m;
+        }
+        series.push({ month: m, noTrainMo, trainMo, cumNoTrain, cumTrain, cumDiff });
+      }
+      // Exact payback month even if beyond horizon
+      let theoreticalPayback = null;
+      if (initialBurden === 0) theoreticalPayback = 1;
+      else if (monthlyGain > 0) theoreticalPayback = lagMonths + Math.ceil(initialBurden / monthlyGain);
+
+      const prodDuring = Math.max(50, 100 - (trainHours / 160) * 100);
+      const prodAfter = 100 + monthlyGain * 1.2;
+      return {
+        trainHours, directCost, lostProfit, initialBurden, monthlyGain, lagMonths, horizon,
+        series, finalCumNoTrain: cumNoTrain, finalCumTrain: cumTrain, finalDiff: cumDiff,
+        paybackMonth, theoreticalPayback, prodDuring, prodAfter
+      };
+    },
+    spotlight(s, c) {
+      if (c.paybackMonth !== null) {
+        return `<div class="step-1">初月は <b>−${c.initialBurden.toFixed(0)}万円</b> 落ち込みますが、<b>${c.paybackMonth}カ月目</b> で投資回収（損益逆転）します！</div>
+                <div class="step-2">${c.horizon}カ月後の累積利益差は <b>${c.finalDiff >= 0 ? '+' : ''}${Math.round(c.finalDiff)}万円</b> となり、教育が「投資」として大きな果実を生みます。</div>`;
+      }
+      return `<div class="step-1">現在の条件では、${c.horizon}カ月以内に投資を回収できません（累積利益差 <b>${Math.round(c.finalDiff)}万円</b>）。</div>
+              <div class="step-2">${c.theoreticalPayback ? `回収には ${c.theoreticalPayback}カ月 必要です。` : '改善効果が0のため回収不可です。'} 教育内容の見直しや活用機会の設計が不可欠です。</div>`;
+    },
+    kpis(s, c, baseC) {
+      return [
+        { lbl: '初月の総負担額', num: `−${c.initialBurden.toFixed(0)}万円`, sub: `直接費${c.directCost}万＋逸失利益${c.lostProfit.toFixed(0)}万`, cls: 'warn', diff: -(c.initialBurden - baseC.initialBurden), unit: '万円' },
+        { lbl: '投資回収月', num: c.theoreticalPayback ? `${c.theoreticalPayback}カ月目` : '回収不可', sub: c.paybackMonth ? '期間内に逆転達成' : '期間内に未回収', cls: c.paybackMonth ? 'good' : 'bad' },
+        { lbl: `${c.horizon}カ月累積利益差`, num: `${c.finalDiff >= 0 ? '+' : ''}${Math.round(c.finalDiff)}万円`, sub: `教育あり ${Math.round(c.finalCumTrain)}万 vs なし ${Math.round(c.finalCumNoTrain)}万`, cls: c.finalDiff >= 0 ? 'good' : 'bad', diff: c.finalDiff - baseC.finalDiff, unit: '万円' },
+        { lbl: '生産性（教育中→後）', num: `${c.prodDuring.toFixed(0)}% → ${c.prodAfter.toFixed(0)}%`, sub: `教育時間 ${c.trainHours}時間`, cls: 'fac-b' }
+      ];
+    },
+    explain(s, c) {
+      let what = c.paybackMonth
+        ? `初月は教育の直接費用(${c.directCost}万円)と作業離脱による逸失利益(${c.lostProfit.toFixed(0)}万円)で合計 −${c.initialBurden.toFixed(0)}万円 になりますが、${c.lagMonths + 1}カ月目から毎月+${c.monthlyGain}万円の効果が積み上がり、${c.paybackMonth}カ月目で逆転、${c.horizon}カ月目には+${Math.round(c.finalDiff)}万円になります。`
+        : `初月の負担 −${c.initialBurden.toFixed(0)}万円 に対し、月間改善効果(+${c.monthlyGain}万円)が小さく、${c.horizon}カ月時点でも累積利益差は ${Math.round(c.finalDiff)}万円 のマイナスです。`;
+      let why = `教育は「負担が先に発生し、効果が後から少しずつ回収される」構造（Jカーブ型）を持っています。単月の損益だけで判断すると必ず「コスト（損）」に見えてしまいます。`;
+      let improved = c.finalDiff > 0 ? `長期視点（${c.horizon}カ月）では教育あり工場が +${Math.round(c.finalDiff)}万円 上回り、教育後の生産性も ${c.prodAfter.toFixed(0)}% へ向上しました。` : '教育を行わない工場は初月の利益低下を避けられます。';
+      let worsened = `教育期間中（1カ月目）は生産性が ${c.prodDuring.toFixed(0)}% へ低下し、短期利益が悪化します。${c.finalDiff <= 0 ? 'さらに改善効果が小さい場合は投資自体が回収できません。' : ''}`;
+      let caution = `「教育すれば必ず利益が増える」わけではありません。学んだスキルを使う機会（需要・配置）、本人の習熟度、そしてせっかく育てた社員の定着率（離職防止）が揃って初めて投資回収できます。`;
+      let conclusion = '教育をコストとしてしか評価しないと将来の利益を失う可能性がある。一方で、教育内容・活用機会・定着率まで設計して初めて投資として成立する。';
+      return { what, why, improved, worsened, caution, conclusion };
+    },
+    glossary: [
+      { term: '逸失利益（機会損失）', def: '教育のために通常作業を離れたことで一時的に作れなくなった分の利益。直接費と区別して二重計上を防ぎます。' },
+      { term: '投資回収月（損益逆転点）', def: '教育あり工場の累積利益が、教育なし工場の累積利益に追いつき追い越す月。' },
+      { term: 'Jカーブ効果', def: '投資直後は一時的に業績が下がり、その後に大きく回復・成長するアルファベットのJ字型の推移。' }
+    ],
+    compareTable(s, c) {
+      const picks = [1, 2, 3, 4, 5, c.horizon].filter((v, i, a) => v <= c.horizon && a.indexOf(v) === i);
+      return [
+        ['経過期間', '教育なし累積利益', '教育あり累積利益', '累積利益差'],
+        ...picks.map(m => {
+          const row = c.series[m - 1];
+          return [`${m}カ月目`, `${Math.round(row.cumNoTrain)}万円`, `${Math.round(row.cumTrain)}万円`, `${row.cumDiff >= 0 ? '+' : ''}${Math.round(row.cumDiff)}万円`];
+        })
+      ];
+    }
+  },
+
+  /* ==========================================================================
+   * LAB 06: 一人の社員は、会社にいくらの価値を生み出しているのか？
+   * ========================================================================== */
+  '06': {
+    defaults: { sales: 1000, externalCost: 500, laborCost: 300, employees: 10, otherInternal: 100 },
+    presets: [
+      { name: '初期モデル（付加価値500万・分配率60%）', state: { sales: 1000, externalCost: 500, laborCost: 300, employees: 10, otherInternal: 100 } },
+      { name: '材料費高騰（売上同じでも利益消滅）', state: { sales: 1000, externalCost: 650, laborCost: 300, employees: 10, otherInternal: 100 } },
+      { name: '賃上げと付加価値向上の両立', state: { sales: 1250, externalCost: 550, laborCost: 360, employees: 10, otherInternal: 100 } }
+    ],
+    controls: [
+      { key: 'sales',        label: '月間売上高', min: 200, max: 3000, step: 50, unit: '万円', cls: 'fac-a' },
+      { key: 'externalCost', label: '外部購入費用（材料・外注等）', min: 0, max: 2500, step: 50, unit: '万円' },
+      { key: 'laborCost',    label: '月間人件費（給与＋法定福利等）', min: 50, max: 1500, step: 10, unit: '万円', cls: 'fac-c' },
+      { key: 'employees',    label: '従業員数', min: 1, max: 50, step: 1, unit: '人', cls: 'fac-b' }
+    ],
+    advancedControls: [
+      { key: 'otherInternal', label: 'その他の内部費用（設備償却・家賃等）', min: 0, max: 500, step: 10, unit: '万円' }
+    ],
+    compute(s) {
+      const sales = Math.max(0, Number(s.sales) || 0);
+      const externalCost = Math.max(0, Number(s.externalCost) || 0);
+      const laborCost = Math.max(0, Number(s.laborCost) || 0);
+      const otherInternal = Math.max(0, Number(s.otherInternal) || 0);
+      const employees = Math.max(1, Math.round(Number(s.employees) || 1));
+
+      const valueAdded = sales - externalCost;
+      const profit = valueAdded - laborCost - otherInternal;
+      const salesPerEmp = sales / employees;
+      const vaPerEmp = valueAdded / employees;
+      const laborPerEmp = laborCost / employees;
+      const profitPerEmp = profit / employees;
+      const laborShare = valueAdded > 0 ? (laborCost / valueAdded) * 100 : null;
+      return { sales, externalCost, valueAdded, laborCost, otherInternal, profit, employees, salesPerEmp, vaPerEmp, laborPerEmp, profitPerEmp, laborShare };
+    },
+    spotlight(s, c) {
+      return `<div class="step-1">一人当たり売上高は <b>${c.salesPerEmp.toFixed(1)}万円</b> ですが、外部購入費を除いた「一人当たり付加価値」は <b>${c.vaPerEmp.toFixed(1)}万円</b> です。</div>
+              <div class="step-2">その付加価値から人件費(${c.laborPerEmp.toFixed(1)}万)とその他内部費用(${(c.otherInternal / c.employees).toFixed(1)}万)を引き、一人当たり利益は <b>${c.profitPerEmp.toFixed(1)}万円</b> になります。</div>`;
+    },
+    kpis(s, c, baseC) {
+      return [
+        { lbl: '一人当たり売上高', num: `${c.salesPerEmp.toFixed(1)}万円`, sub: `全体 ${c.sales}万円 ÷ ${c.employees}人`, cls: 'fac-a', diff: c.salesPerEmp - baseC.salesPerEmp, unit: '万円' },
+        { lbl: '一人当たり付加価値', num: `${c.vaPerEmp.toFixed(1)}万円`, sub: `付加価値 ${c.valueAdded}万円 ÷ ${c.employees}人`, cls: 'fac-b', diff: c.vaPerEmp - baseC.vaPerEmp, unit: '万円' },
+        { lbl: '一人当たり人件費 / 利益', num: `${c.laborPerEmp.toFixed(1)}万 / ${c.profitPerEmp.toFixed(1)}万`, sub: `その他内部費用 ${(c.otherInternal / c.employees).toFixed(1)}万/人`, cls: c.profit >= 0 ? 'good' : 'bad', diff: c.profitPerEmp - baseC.profitPerEmp, unit: '万円' },
+        { lbl: '労働分配率', num: c.laborShare !== null ? `${c.laborShare.toFixed(1)}%` : '算出不可', sub: '人件費 ÷ 付加価値 × 100', cls: c.laborShare !== null && c.laborShare > 85 ? 'warn' : 'fac-c', diff: (c.laborShare ?? 0) - (baseC.laborShare ?? 0), unit: 'pt' }
+      ];
+    },
+    explain(s, c) {
+      let what = c.valueAdded <= 0
+        ? `外部購入費用(${c.externalCost}万円)が売上高(${c.sales}万円)以上になっており、付加価値が生まれていません。`
+        : `売上高 ${c.sales}万円 のうち外部購入費 ${c.externalCost}万円 を除いた ${c.valueAdded}万円 が「付加価値」となり、人件費(${c.laborCost}万円・労働分配率${c.laborShare.toFixed(1)}%)、その他内部費用(${c.otherInternal}万円)、利益(${c.profit}万円)に配分されています。`;
+      let why = `本アプリの簡易定義では「付加価値 ＝ 売上高 − 外部購入費用」です。社員が生み出す価値の原資は売上高ではなく付加価値であり、さらに付加価値から人件費を引いただけが利益ではなく、設備費や家賃などの内部費用も賄う必要があります。`;
+      let improved = c.profit > 100 ? `付加価値の拡大により、利益は ${c.profit}万円（一人当たり ${c.profitPerEmp.toFixed(1)}万円）へ改善しています。` : '賃上げの原資は「付加価値の拡大」から生まれることが数値で確認できます。';
+      let worsened = c.profit < 0 ? `人件費とその他内部費用の合計が付加価値を上回り、月間 ${Math.abs(c.profit)}万円 の赤字になっています。` : (c.laborShare > 80 ? '労働分配率が80%を超え、将来の設備投資や不況に備える利益余力が細くなっています。' : '外部購入費（材料費）が上昇すると、売上が同じでも付加価値と利益が急減します。');
+      let caution = `※付加価値の算出には中小企業庁方式・日銀方式など複数の定義があり、本アプリでは教育用の簡易定義を採用しています。また、一人当たり指標はあくまで組織全体の平均値であり、個々の社員の能力や人間としての価値を評価するものではありません。`;
+      let conclusion = '一人当たり売上高と付加価値は別物である。賃上げと会社成長を両立させるには、付加価値そのものを高める経営・現場改善が不可欠である。';
+      return { what, why, improved, worsened, caution, conclusion };
+    },
+    glossary: [
+      { term: '付加価値（本アプリ簡易定義）', def: '売上高 − 外部購入費用（材料・外注等）。自社が加工・技術・サービスによって新しく生み出した価値。' },
+      { term: '労働分配率', def: '人件費 ÷ 付加価値 × 100。生み出した付加価値のうち何％を人件費に配分したか。高すぎても低すぎても課題が生じます。' },
+      { term: 'その他の内部費用', def: '設備の減価償却費、工場家賃、保全費など、人件費以外で付加価値から賄う必要がある費用。' }
+    ],
+    compareTable(s, c) {
+      return [
+        ['項目', '会社全体（月間）', '一人当たり（平均）'],
+        ['売上高', `${c.sales}万円`, `${c.salesPerEmp.toFixed(1)}万円`],
+        ['外部購入費用', `${c.externalCost}万円`, `${(c.externalCost / c.employees).toFixed(1)}万円`],
+        ['付加価値', `${c.valueAdded}万円`, `${c.vaPerEmp.toFixed(1)}万円`],
+        ['人件費', `${c.laborCost}万円`, `${c.laborPerEmp.toFixed(1)}万円`],
+        ['その他の内部費用', `${c.otherInternal}万円`, `${(c.otherInternal / c.employees).toFixed(1)}万円`],
+        ['利益', `${c.profit}万円`, `${c.profitPerEmp.toFixed(1)}万円`],
+        ['労働分配率', c.laborShare !== null ? `${c.laborShare.toFixed(1)}%` : '算出不可', '—']
+      ];
+    }
+  },
+
+  /* ==========================================================================
+   * LAB 07: 自動化すれば、本当に儲かる工場になるのか？
+   * ========================================================================== */
+  '07': {
+    defaults: { capex: 600, laborSave: 25, maintCost: 5, extraMargin: 0 },
+    presets: [
+      { name: '標準回収（投資600万・正味+20万 → 30カ月）', state: { capex: 600, laborSave: 25, maintCost: 5, extraMargin: 0 } },
+      { name: '回収不可の罠（配置転換のみ・販売増なし）', state: { capex: 600, laborSave: 0, maintCost: 8, extraMargin: 0 } },
+      { name: '高効果の自動化（省人化＋販売増で早期回収）', state: { capex: 600, laborSave: 25, maintCost: 5, extraMargin: 20 } }
+    ],
+    controls: [
+      { key: 'capex',       label: '初期設備投資額（導入時キャッシュアウト）', min: 100, max: 2000, step: 50, unit: '万円', cls: 'fac-b' },
+      { key: 'laborSave',   label: '実際に削減できる月間人件費', min: 0, max: 80, step: 5, unit: '万円/月', cls: 'fac-a' },
+      { key: 'maintCost',   label: '月間追加設備維持費（保守・電力等）', min: 0, max: 30, step: 1, unit: '万円/月' },
+      { key: 'extraMargin', label: '販売増加による追加限界利益', min: 0, max: 60, step: 5, unit: '万円/月', cls: 'fac-c' }
+    ],
+    compute(s) {
+      const capex = Math.max(0, Number(s.capex) || 0);
+      const laborSave = Math.max(0, Number(s.laborSave) || 0);
+      const maintCost = Math.max(0, Number(s.maintCost) || 0);
+      const extraMargin = Math.max(0, Number(s.extraMargin) || 0);
+
+      const baseLaborA = 90; // 工場A 月間人件費 90万円（3名想定）
+      const laborB = Math.max(0, baseLaborA - laborSave);
+      const netMonthly = laborSave + extraMargin - maintCost;
+      const paybackMonths = netMonthly > 0 ? capex / netMonthly : null;
+
+      const months = 60;
+      const cfSeries = [];
+      for (let m = 0; m <= months; m++) {
+        cfSeries.push({ month: m, cumCF: -capex + netMonthly * m });
+      }
+      const cf36 = -capex + netMonthly * 36;
+      const cf60 = -capex + netMonthly * 60;
+      return { capex, laborSave, maintCost, extraMargin, baseLaborA, laborB, netMonthly, paybackMonths, cfSeries, cf36, cf60 };
+    },
+    spotlight(s, c) {
+      if (c.paybackMonths !== null) {
+        return `<div class="step-1">月間正味改善額は <b>+${c.netMonthly}万円/月</b>（人件費削減${c.laborSave}＋追加限界利益${c.extraMargin}−維持費${c.maintCost}）です。</div>
+                <div class="step-2">初期投資 ${c.capex}万円 の単純投資回収期間は <b>${c.paybackMonths.toFixed(1)}カ月（${(c.paybackMonths / 12).toFixed(1)}年）</b> となります。</div>`;
+      }
+      return `<div class="step-1">月間正味改善額が <b>${c.netMonthly}万円/月（0以下）</b> のため、この自動化投資は <b>回収不可</b> です！</div>
+              <div class="step-2">人員を他工程へ移しただけで会社全体の人件費が減っておらず、追加生産分も売れない場合、維持費だけが増えてしまいます。</div>`;
+    },
+    kpis(s, c, baseC) {
+      return [
+        { lbl: '初期設備投資額', num: `${c.capex}万円`, sub: '導入時のキャッシュアウト', cls: 'fac-b', diff: -(c.capex - baseC.capex), unit: '万円' },
+        { lbl: '月間正味改善額', num: `${c.netMonthly >= 0 ? '+' : ''}${c.netMonthly}万円/月`, sub: `工場B人件費 ${c.laborB}万＋維持費 ${c.maintCost}万`, cls: c.netMonthly > 0 ? 'good' : 'bad', diff: c.netMonthly - baseC.netMonthly, unit: '万円' },
+        { lbl: '単純投資回収期間', num: c.paybackMonths !== null ? `${c.paybackMonths.toFixed(1)}カ月` : '回収不可', sub: c.paybackMonths !== null ? `約 ${(c.paybackMonths / 12).toFixed(1)}年` : '改善額が維持費以下', cls: c.paybackMonths !== null && c.paybackMonths <= 36 ? 'good' : 'bad' },
+        { lbl: '5年(60カ月)累積CF', num: `${c.cf60 >= 0 ? '+' : ''}${Math.round(c.cf60)}万円`, sub: `3年時点: ${c.cf36 >= 0 ? '+' : ''}${Math.round(c.cf36)}万円`, cls: c.cf60 >= 0 ? 'good' : 'bad', diff: c.cf60 - baseC.cf60, unit: '万円' }
+      ];
+    },
+    explain(s, c) {
+      let what = c.paybackMonths !== null
+        ? `初期投資 ${c.capex}万円 に対して毎月 +${c.netMonthly}万円 のキャッシュ改善が生まれ、${c.paybackMonths.toFixed(1)}カ月で投資回収、5年間で累積 ${c.cf60 >= 0 ? '+' : ''}${Math.round(c.cf60)}万円 になります。`
+        : `月間の正味改善額が ${c.netMonthly}万円 にとどまり、時間が経つほどキャッシュフローが悪化する「回収不可」の状態です。`;
+      let why = `月間正味改善額 ＝ 実現した人件費削減額 ＋ 販売増加による追加限界利益 − 追加維持費 で決まります。設備投資は最初にまとまった現金が出ていく（キャッシュアウト）ため、毎月の費用とは明確に区別して回収を測ります。`;
+      let improved = c.laborSave > 0 ? `工場Bの月間人件費は ${c.baseLaborA}万円 → ${c.laborB}万円 へ削減されました。` : '人手作業をロボット化することで、作業者の負荷軽減や危険作業の代替が進みます。';
+      let worsened = `初期キャッシュアウト ${c.capex}万円 と、毎月の追加維持費 ${c.maintCost}万円（保守・電力・消耗品）が固定的に発生します。`;
+      let caution = `【重要】①人員を他工程へ異動しただけでは会社全体の人件費は減りません。②増産しても売れなければ売上増になりません。③この単純回収モデルでは税金・金利・減価償却を省略しています。一方で、安全性向上・品質安定・深刻な人手不足対応など、回収期間だけでは測れない経営価値も重要です。`;
+      let conclusion = '自動化そのものが目的ではない。何のために自動化するのか、投資額に見合う経済的効果や安全・品質・人手不足対策としての価値があるのかを見極める必要がある。';
+      return { what, why, improved, worsened, caution, conclusion };
+    },
+    glossary: [
+      { term: '単純投資回収期間', def: '初期設備投資額 ÷ 月間正味改善額。何カ月で投資した現金を回収できるかの目安（税金・金利は省略）。' },
+      { term: '追加限界利益', def: '自動化で増産した製品が「実際に売れた」ことで増える、売上高−変動費の増加分。売れ残りは含めません。' },
+      { term: 'キャッシュアウト', def: '設備購入時に手元から出ていく現金支出。会計上の減価償却費とはタイミングが異なります。' }
+    ],
+    compareTable(s, c) {
+      return [
+        ['項目', '工場A（人手中心）', '工場B（自動化導入）'],
+        ['初期設備投資額', '0万円', `${c.capex}万円`],
+        ['月間人件費', `${c.baseLaborA}万円`, `${c.laborB}万円（−${c.laborSave}万円）`],
+        ['月間追加維持費', '0万円', `${c.maintCost}万円`],
+        ['販売増による追加限界利益', '0万円', `+${c.extraMargin}万円`],
+        ['月間正味改善額', '基準', `${c.netMonthly >= 0 ? '+' : ''}${c.netMonthly}万円/月`],
+        ['単純投資回収期間', '—', c.paybackMonths !== null ? `${c.paybackMonths.toFixed(1)}カ月` : '回収不可']
+      ];
+    }
+  },
+
+  /* ==========================================================================
+   * LAB 08: 結局、工場の管理職は何を最大化すべきなのか？
+   * ========================================================================== */
+  '08': {
+    defaults: { demandPct: 100, pricePct: 100, wagePct: 100, capPct: 100, goal: 'profit' },
+    presets: [
+      { name: '標準市場（A=率・B=額・C=生産性）', state: { demandPct: 100, pricePct: 100, wagePct: 100, capPct: 100, goal: 'profit' } },
+      { name: '需要急減（規模大のBが急落・A/Cが耐性）', state: { demandPct: 65, pricePct: 100, wagePct: 100, capPct: 100, goal: 'profit' } },
+      { name: '人件費高騰（生産性重視のCが優位）', state: { demandPct: 100, pricePct: 100, wagePct: 125, capPct: 100, goal: 'productivity' } }
+    ],
+    controls: [
+      { key: 'demandPct', label: '市場需要水準', min: 50, max: 150, step: 5, unit: '%' },
+      { key: 'pricePct',  label: '製品販売単価水準', min: 80, max: 130, step: 5, unit: '%' },
+      { key: 'wagePct',   label: '人件費水準', min: 80, max: 130, step: 5, unit: '%' },
+      { key: 'capPct',    label: '設備能力・稼働上限', min: 70, max: 130, step: 5, unit: '%' },
+      { key: 'goal',      label: '重視する経営目標を選択', type: 'choice', options: [
+        { val: 'profit',       text: '利益額を重視' },
+        { val: 'margin',       text: '利益率を重視' },
+        { val: 'productivity', text: '労働生産性を重視' },
+        { val: 'otd',          text: '受注充足率を重視' },
+        { val: 'wip',          text: '在庫削減を重視' }
+      ]}
+    ],
+    compute(s) {
+      const dMult = (Number(s.demandPct) || 100) / 100;
+      const pMult = (Number(s.pricePct) || 100) / 100;
+      const wMult = (Number(s.wagePct) || 100) / 100;
+      const cMult = (Number(s.capPct) || 100) / 100;
+
+      // Calibrated so at 100/100/100/100 all 3 factories match prompt table EXACTLY:
+      // A: sales 1000, profit 200, margin 20.0%, staff 10, sales/emp 100.0, profit/emp 20.0
+      // B: sales 2000, profit 300, margin 15.0%, staff 18, sales/emp 111.1, profit/emp 16.7
+      // C: sales 1500, profit 270, margin 18.0%, staff 12, sales/emp 125.0, profit/emp 22.5
+      const defs = [
+        { key: 'A', name: '工場A（利益率重視）', cls: 'fac-a', color: '#38bdf8',
+          baseCapVol: 1000, baseDemandVol: 1000, marketShareRef: 1600,
+          staff: 10, varRatio: 0.45, baseLabor: 250, baseFixedOther: 100, baseUtil: 72, baseWip: 10 },
+        { key: 'B', name: '工場B（利益額重視）', cls: 'fac-b', color: '#22c55e',
+          baseCapVol: 2050, baseDemandVol: 2000, marketShareRef: 2040,
+          staff: 18, varRatio: 0.50, baseLabor: 500, baseFixedOther: 200, baseUtil: 94, baseWip: 42 },
+        { key: 'C', name: '工場C（生産性重視）', cls: 'fac-c', color: '#f59e0b',
+          baseCapVol: 1550, baseDemandVol: 1500, marketShareRef: 1765,
+          staff: 12, varRatio: 0.46, baseLabor: 360, baseFixedOther: 180, baseUtil: 84, baseWip: 18 }
+      ];
+
+      const facs = defs.map(d => {
+        const effCap = d.baseCapVol * cMult;
+        const targetDem = d.baseDemandVol * dMult;
+        const soldVol = Math.min(effCap, targetDem);
+        const sales = soldVol * pMult;
+        const varCost = soldVol * d.varRatio;
+        const laborCost = d.baseLabor * wMult;
+        const fixedOther = d.baseFixedOther;
+        const totalCost = varCost + laborCost + fixedOther;
+        const profit = sales - totalCost;
+        const margin = sales > 0 ? (profit / sales) * 100 : 0;
+        const valueAdded = sales - varCost;
+        const salesPerEmp = sales / d.staff;
+        const vaPerEmp = valueAdded / d.staff;
+        const profitPerEmp = profit / d.staff;
+        const equipUtil = Math.min(100, (soldVol / Math.max(1, effCap)) * (d.baseUtil / (d.baseDemandVol / d.baseCapVol)));
+        const otd = Math.min(100, (soldVol / Math.max(1, d.marketShareRef * dMult)) * 100);
+        const wip = Math.max(2, Math.round(d.baseWip * (dMult < 1 ? (1 + (1 - dMult) * 0.9) : (0.85 + equipUtil / 400))));
+        const staffLoad = Math.min(100, Math.round(equipUtil * (d.key === 'B' ? 0.97 : 0.94)));
+        return {
+          key: d.key, name: d.name, cls: d.cls, color: d.color, staff: d.staff,
+          sales, totalCost, profit, margin, valueAdded, salesPerEmp, vaPerEmp, profitPerEmp,
+          equipUtil, otd, wip, staffLoad
+        };
+      });
+
+      const goalMap = {
+        profit:       { lbl: '利益額', fn: f => f.profit, fmt: f => `${Math.round(f.profit)}万円`, highBest: true },
+        margin:       { lbl: '利益率', fn: f => f.margin, fmt: f => `${f.margin.toFixed(1)}%`, highBest: true },
+        productivity: { lbl: '一人当たり利益（労働生産性）', fn: f => f.profitPerEmp, fmt: f => `${f.profitPerEmp.toFixed(1)}万円/人`, highBest: true },
+        otd:          { lbl: '受注充足率', fn: f => f.otd, fmt: f => `${f.otd.toFixed(0)}%`, highBest: true },
+        wip:          { lbl: '在庫量（少なさ）', fn: f => -f.wip, fmt: f => `${f.wip}個`, highBest: true }
+      };
+      const gInfo = goalMap[s.goal] || goalMap.profit;
+      const leader = [...facs].sort((a, b) => gInfo.fn(b) - gInfo.fn(a))[0];
+
+      const tradeoffs = [
+        { pair: '増員 ↔ 人件費', note: `工場B(18人)は需要増に対応できますが、人件費高騰(${s.wagePct}%)時に固定負担が重くなります。` },
+        { pair: '生産量 ↔ 在庫', note: `供給力を高める工場Bは在庫(${facs[1].wip}個)が増えやすく、工場A(${facs[0].wip}個)は少ない反面欠品リスクがあります。` },
+        { pair: '教育時間 ↔ 短期生産性', note: '多能工育成や改善活動に時間を使うと短期稼働率は下がりますが、中長期の生産性を支えます。' },
+        { pair: '自動化 ↔ 設備投資', note: '自動化は省人化を生みますが、需要低下時の固定費（償却・維持費）負担が増えます。' },
+        { pair: '利益率 ↔ 利益額', note: `工場A(率${facs[0].margin.toFixed(1)}%)と工場B(額${Math.round(facs[1].profit)}万)のように、割合と金額のトップは一致しません。` },
+        { pair: '効率化 ↔ 変動への対応力', note: '稼働率を限界まで高めると効率は上がりますが、急な欠勤や需要急増への余力が失われます。' },
+        { pair: '短期利益 ↔ 長期競争力', note: '教育・保全・安全対策を削れば今月の利益は増えますが、品質低下や離職で将来の競争力を失います。' }
+      ];
+
+      return { facs, A: facs[0], B: facs[1], C: facs[2], goalInfo: gInfo, leader, tradeoffs };
+    },
+    spotlight(s, c) {
+      return `<div class="step-1">「<b>${c.goalInfo.lbl}</b>」を重視した場合、最も優位なのは <b>${c.leader.name}</b>（${c.goalInfo.fmt(c.leader)}）です。</div>
+              <div class="step-2">※根拠のない総合スコアで「唯一の正解」は決めません。目標や市場環境が変わると、最適な工場方針そのものが入れ替わります。</div>`;
+    },
+    kpis(s, c, baseC) {
+      return c.facs.map((f, idx) => ({
+        lbl: `${f.name}`,
+        num: `${Math.round(f.profit)}万円 / ${f.margin.toFixed(1)}%`,
+        sub: `一人利益 ${f.profitPerEmp.toFixed(1)}万 ／ 充足率 ${f.otd.toFixed(0)}% ／ 在庫 ${f.wip}個`,
+        cls: f.cls,
+        diff: f.profit - baseC.facs[idx].profit,
+        unit: '万円'
+      }));
+    },
+    explain(s, c) {
+      const fA = c.A, fB = c.B, fC = c.C;
+      let what = `現在の市場環境（需要${s.demandPct}%・単価${s.pricePct}%・人件費${s.wagePct}%）では、利益額は${[fA,fB,fC].sort((x,y)=>y.profit-x.profit)[0].name}、利益率は${[fA,fB,fC].sort((x,y)=>y.margin-x.margin)[0].name}、一人当たり利益は${[fA,fB,fC].sort((x,y)=>y.profitPerEmp-x.profitPerEmp)[0].name}がトップです。`;
+      let why = `3工場は人員規模・固定費構造・設備余力が異なるため、一つの指標を最大化しようとすると別の指標（在庫・充足率・人員負荷・利益率など）とトレードオフが発生します。`;
+      let improved = `選択中の目標「${c.goalInfo.lbl}」では ${c.leader.name}（${c.goalInfo.fmt(c.leader)}）が最も優れた成果を出しています。`;
+      let worsened = `${c.leader.key === 'B' ? '工場Bは在庫量(' + fB.wip + '個)と人員負荷(' + fB.staffLoad + '%)が高く、需要減時の利益振れ幅も大きい状態です。' : c.leader.key === 'A' ? '工場Aは受注充足率(' + fA.otd.toFixed(0) + '%)が低く、市場の機会損失が発生しています。' : '工場Cは高効率ですが、さらなる大型受注増には設備・人員の上限があります。'}`;
+      let caution = `管理職の仕事は「一つのKPIを盲目的に最大化すること」ではありません。安全・品質・法令遵守・持続可能な労働環境を絶対の前提条件とし、自社のフェーズと市場環境に応じて優先順位を選び取ることです。`;
+      let conclusion = '経営指標は目的を達成するための手段である。一つの指標だけを最大化すると別の重要な指標が悪化する場合がある。安全・品質・法令遵守・持続可能な労働環境を前提に、市場環境に応じた経営判断が必要である。';
+      return { what, why, improved, worsened, caution, conclusion };
+    },
+    glossary: [
+      { term: 'トレードオフ', def: '一方を良くしようとすると他方が悪化する関係（例：在庫削減と欠品防止、利益率と売上規模）。' },
+      { term: '受注充足率', def: '市場からの注文に対して、機会損失なく供給できた割合。' },
+      { term: '経営方針の選択', def: '絶対の正解はなく、成長期・成熟期・不況期などの環境に応じて重視する指標を切り替える判断。' }
+    ],
+    compareTable(s, c) {
+      return [
+        ['指標', '工場A（利益率重視）', '工場B（利益額重視）', '工場C（生産性重視）'],
+        ['売上高', `${Math.round(c.A.sales)}万円`, `${Math.round(c.B.sales)}万円`, `${Math.round(c.C.sales)}万円`],
+        ['利益額', `${Math.round(c.A.profit)}万円`, `${Math.round(c.B.profit)}万円`, `${Math.round(c.C.profit)}万円`],
+        ['利益率', `${c.A.margin.toFixed(1)}%`, `${c.B.margin.toFixed(1)}%`, `${c.C.margin.toFixed(1)}%`],
+        ['人員', `${c.A.staff}人`, `${c.B.staff}人`, `${c.C.staff}人`],
+        ['一人当たり売上高', `${c.A.salesPerEmp.toFixed(1)}万円`, `${c.B.salesPerEmp.toFixed(1)}万円`, `${c.C.salesPerEmp.toFixed(1)}万円`],
+        ['一人当たり付加価値', `${c.A.vaPerEmp.toFixed(1)}万円`, `${c.B.vaPerEmp.toFixed(1)}万円`, `${c.C.vaPerEmp.toFixed(1)}万円`],
+        ['一人当たり利益', `${c.A.profitPerEmp.toFixed(1)}万円`, `${c.B.profitPerEmp.toFixed(1)}万円`, `${c.C.profitPerEmp.toFixed(1)}万円`],
+        ['設備稼働率', `${c.A.equipUtil.toFixed(0)}%`, `${c.B.equipUtil.toFixed(0)}%`, `${c.C.equipUtil.toFixed(0)}%`],
+        ['受注充足率', `${c.A.otd.toFixed(0)}%`, `${c.B.otd.toFixed(0)}%`, `${c.C.otd.toFixed(0)}%`],
+        ['在庫量 / 人員負荷', `${c.A.wip}個 / ${c.A.staffLoad}%`, `${c.B.wip}個 / ${c.B.staffLoad}%`, `${c.C.wip}個 / ${c.C.staffLoad}%`]
+      ];
+    }
+  }
+};
+
+/* ============================================================================
+ * v4_charts_export.js
+ * High-DPI Canvas 2D Charts (including Sankey Diagram, Break-even Line Charts,
+ * Stacked/Grouped Bars) + note 16:9 (1280x720) PNG Exporter + Clipboard/JSON.
+ * Zero external dependencies, guaranteed crisp Japanese rendering.
+ * ============================================================================ */
+
+const V4_JP_FONT = '"Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", "Noto Sans JP", system-ui, sans-serif';
+
+function drawLabChart(ctx, W, H, labId, state, c) {
+  ctx.save();
+  ctx.fillStyle = '#070e1d';
+  ctx.fillRect(0, 0, W, H);
+
+  const COL_A = '#38bdf8';
+  const COL_B = '#22c55e';
+  const COL_C = '#f59e0b';
+  const COL_RED = '#ef4444';
+  const COL_PURP = '#a78bfa';
+  const COL_MUTED = '#94a3b8';
+  const COL_GRID = 'rgba(56, 89, 143, 0.32)';
+
+  const text = (str, x, y, size = 11, color = '#e2e8f0', align = 'left', bold = false) => {
+    ctx.fillStyle = color;
+    ctx.font = `${bold ? 'bold ' : ''}${size}px ${V4_JP_FONT}`;
+    ctx.textAlign = align;
+    ctx.textBaseline = 'middle';
+    ctx.fillText(str, x, y);
+  };
+
+  const rrect = (x, y, w, h, r = 4) => {
+    ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect(x, y, w, h, r);
+    else ctx.rect(x, y, w, h);
+    ctx.fill();
+  };
+
+  if (labId === '01') {
+    // 3 mini panels: (1) 売上と費用の積み上げ (2) 利益額比較 (3) 利益率比較
+    const pad = 16;
+    const p1W = W * 0.44 - pad;
+    const p2W = W * 0.28 - pad;
+    const p3W = W * 0.28 - pad;
+    const p1X = pad;
+    const p2X = p1X + p1W + pad;
+    const p3X = p2X + p2W + pad;
+    const topY = 34, botY = H - 30, ch = botY - topY;
+
+    // Panel 1: 売上高 vs 総費用・利益額
+    text('売上高と費用の構成（万円）', p1X + p1W / 2, 16, 12, '#7dd3fc', 'center', true);
+    const maxS = Math.max(500, c.A.sales, c.A.cost, c.B.sales, c.B.cost) * 1.15;
+    const bw = Math.min(48, p1W * 0.24);
+    const xs = [p1X + p1W * 0.28, p1X + p1W * 0.72];
+    const items = [{ lbl: '工場A', d: c.A, col: COL_A }, { lbl: '工場B', d: c.B, col: COL_B }];
+    ctx.strokeStyle = COL_GRID;
+    ctx.beginPath(); ctx.moveTo(p1X, botY); ctx.lineTo(p1X + p1W, botY); ctx.stroke();
+    items.forEach((it, idx) => {
+      const cx = xs[idx];
+      const hCost = (it.d.cost / maxS) * ch;
+      const hProf = (Math.max(0, it.d.profit) / maxS) * ch;
+      ctx.fillStyle = '#334155';
+      rrect(cx - bw / 2, botY - hCost, bw, hCost, 3);
+      if (it.d.profit >= 0) {
+        ctx.fillStyle = it.col;
+        rrect(cx - bw / 2, botY - hCost - hProf, bw, hProf, 3);
+      } else {
+        ctx.fillStyle = COL_RED;
+        const hLoss = Math.min(ch, (Math.abs(it.d.profit) / maxS) * ch);
+        rrect(cx - bw / 2, botY - hCost, bw, Math.min(hCost, hLoss), 3);
+      }
+      text(`売上${it.d.sales}`, cx, botY - Math.max(hCost + hProf, hCost) - 10, 10.5, '#fff', 'center', true);
+      text(it.lbl, cx, botY + 14, 11.5, it.col, 'center', true);
+    });
+
+    // Panel 2: 利益額比較
+    text('月間利益額（万円）', p2X + p2W / 2, 16, 12, '#86efac', 'center', true);
+    const maxP = Math.max(100, Math.abs(c.A.profit), Math.abs(c.B.profit)) * 1.25;
+    const zeroY2 = (c.A.profit < 0 || c.B.profit < 0) ? topY + ch * 0.65 : botY;
+    ctx.strokeStyle = COL_GRID;
+    ctx.beginPath(); ctx.moveTo(p2X, zeroY2); ctx.lineTo(p2X + p2W, zeroY2); ctx.stroke();
+    const bw2 = Math.min(40, p2W * 0.30);
+    [c.A.profit, c.B.profit].forEach((val, i) => {
+      const cx = p2X + p2W * (i === 0 ? 0.3 : 0.7);
+      const bh = (Math.abs(val) / maxP) * (zeroY2 - topY - 12);
+      ctx.fillStyle = val < 0 ? COL_RED : (i === 0 ? COL_A : COL_B);
+      rrect(cx - bw2 / 2, val >= 0 ? zeroY2 - bh : zeroY2, bw2, bh, 4);
+      text(`${Math.round(val)}万`, cx, val >= 0 ? zeroY2 - bh - 10 : zeroY2 + bh + 10, 11, '#fff', 'center', true);
+      text(i === 0 ? '工場A' : '工場B', cx, botY + 14, 11, i === 0 ? COL_A : COL_B, 'center', true);
+    });
+
+    // Panel 3: 利益率比較
+    text('利益率（％）', p3X + p3W / 2, 16, 12, '#fde68a', 'center', true);
+    const maxM = Math.max(25, Math.abs(c.A.margin), Math.abs(c.B.margin)) * 1.25;
+    const zeroY3 = (c.A.margin < 0 || c.B.margin < 0) ? topY + ch * 0.65 : botY;
+    ctx.strokeStyle = COL_GRID;
+    ctx.beginPath(); ctx.moveTo(p3X, zeroY3); ctx.lineTo(p3X + p3W, zeroY3); ctx.stroke();
+    [c.A.margin, c.B.margin].forEach((val, i) => {
+      const cx = p3X + p3W * (i === 0 ? 0.3 : 0.7);
+      const bh = (Math.abs(val) / maxM) * (zeroY3 - topY - 12);
+      ctx.fillStyle = val < 0 ? COL_RED : (i === 0 ? COL_A : COL_B);
+      rrect(cx - bw2 / 2, val >= 0 ? zeroY3 - bh : zeroY3, bw2, bh, 4);
+      text(`${val.toFixed(1)}%`, cx, val >= 0 ? zeroY3 - bh - 10 : zeroY3 + bh + 10, 11, '#fff', 'center', true);
+      text(i === 0 ? '工場A' : '工場B', cx, botY + 14, 11, i === 0 ? COL_A : COL_B, 'center', true);
+    });
+  } else if (labId === '02') {
+    text('工場A（稼働率重視）vs 工場B（全体最適）の比較', W / 2, 16, 12, '#7dd3fc', 'center', true);
+    const groups = [
+      { lbl: '加工稼働率(%)', a: c.A.utilMach, b: c.B.utilMach, max: 110, suf: '%' },
+      { lbl: '出荷数(個/時)', a: c.A.shipPerHr, b: c.B.shipPerHr, max: Math.max(100, c.A.shipPerHr * 1.2), suf: '個' },
+      { lbl: '仕掛品増(個/時)', a: c.A.wipPerHr, b: c.B.wipPerHr, max: Math.max(50, c.A.wipPerHr * 1.25), suf: '個' },
+      { lbl: '拘束資金(万円)', a: c.A.cashTied8h, b: c.B.cashTied8h, max: Math.max(50, c.A.cashTied8h * 1.25), suf: '万' }
+    ];
+    const padL = 24, padR = 20, topY = 44, botY = H - 34, ch = botY - topY;
+    const gw = (W - padL - padR) / groups.length;
+    const bw = Math.min(34, gw * 0.30);
+    ctx.strokeStyle = COL_GRID;
+    ctx.beginPath(); ctx.moveTo(padL, botY); ctx.lineTo(W - padR, botY); ctx.stroke();
+
+    groups.forEach((g, idx) => {
+      const gx = padL + idx * gw + gw * 0.5;
+      const hA = Math.min(ch, (g.a / Math.max(1, g.max)) * ch);
+      const hB = Math.min(ch, (g.b / Math.max(1, g.max)) * ch);
+      ctx.fillStyle = (idx >= 2 && g.a > 0) ? COL_RED : COL_A;
+      rrect(gx - bw - 3, botY - hA, bw, Math.max(2, hA), 4);
+      ctx.fillStyle = COL_B;
+      rrect(gx + 3, botY - hB, bw, Math.max(2, hB), 4);
+      text(`${Math.round(g.a)}${g.suf}`, gx - bw / 2 - 3, botY - hA - 10, 10, '#fff', 'center', true);
+      text(`${Math.round(g.b)}${g.suf}`, gx + bw / 2 + 3, botY - hB - 10, 10, '#bbf7d0', 'center', true);
+      text(g.lbl, gx, botY + 16, 10.5, COL_MUTED, 'center', true);
+    });
+    text('■ 工場A（稼働率重視）', W - 240, 32, 10.5, COL_A, 'left', true);
+    text('■ 工場B（全体最適）', W - 115, 32, 10.5, COL_B, 'left', true);
+  } else if (labId === '03') {
+    text('工程別 処理能力とボトルネック（個/時）', W / 2, 16, 12, '#7dd3fc', 'center', true);
+    const padL = 44, padR = 24, topY = 38, botY = H - 36, ch = botY - topY;
+    const maxV = Math.max(110, ...c.stages.map(s => s.cap)) * 1.12;
+    const gw = (W - padL - padR) / 3;
+    const bw = Math.min(64, gw * 0.45);
+    ctx.strokeStyle = COL_GRID;
+    ctx.beginPath(); ctx.moveTo(padL, botY); ctx.lineTo(W - padR, botY); ctx.stroke();
+
+    // Demand line (75/h)
+    const demY = botY - (c.demand / maxV) * ch;
+    ctx.strokeStyle = '#fbbf24';
+    ctx.setLineDash([5, 4]);
+    ctx.beginPath(); ctx.moveTo(padL, demY); ctx.lineTo(W - padR, demY); ctx.stroke();
+    ctx.setLineDash([]);
+    text(`市場需要 ${c.demand}個/時`, W - padR - 4, demY - 9, 10.5, '#fde68a', 'right', true);
+
+    c.stages.forEach((st, idx) => {
+      const cx = padL + idx * gw + gw / 2;
+      const bh = (st.cap / maxV) * ch;
+      const actH = (c.actualOut / maxV) * ch;
+      // Full capacity bar (muted if excess)
+      ctx.fillStyle = st.isBottleneck ? COL_RED : 'rgba(56, 189, 248, 0.35)';
+      rrect(cx - bw / 2, botY - bh, bw, Math.max(2, bh), 5);
+      // Actual utilized portion
+      ctx.fillStyle = st.isBottleneck ? COL_RED : COL_B;
+      rrect(cx - bw / 2, botY - Math.min(bh, actH), bw, Math.max(2, Math.min(bh, actH)), 5);
+      text(`${st.cap}個/時`, cx, botY - bh - 11, 11.5, '#fff', 'center', true);
+      text(`${st.name} (${st.staff}人)`, cx, botY + 15, 11.5, st.isBottleneck ? '#fca5a5' : '#e2e8f0', 'center', true);
+      if (!st.isBottleneck && st.cap > c.actualOut) {
+        text(`余剰/待機`, cx, botY - bh + 12, 9.5, '#fde68a', 'center', true);
+      }
+    });
+  } else if (labId === '04') {
+    text('工場A（単能工）vs 工場B（多能工） 経済比較', W / 2, 16, 12, '#7dd3fc', 'center', true);
+    const groups = [
+      { lbl: '生産能力(個/時)', a: c.A.cap, b: c.B.cap, max: 95, suf: '個' },
+      { lbl: '残業時間(h/月)', a: c.A.overtimeHrsMo, b: c.B.overtimeHrsMo, max: 65, suf: 'h' },
+      { lbl: '月間利益(万円)', a: c.A.monthlyProfit, b: c.B.monthlyProfit, max: Math.max(200, Math.abs(c.A.monthlyProfit), Math.abs(c.B.monthlyProfit)) * 1.2, suf: '万' }
+    ];
+    const padL = 24, padR = 20, topY = 42, botY = H - 34, ch = botY - topY;
+    const gw = (W - padL - padR) / groups.length;
+    const bw = Math.min(40, gw * 0.30);
+    ctx.strokeStyle = COL_GRID;
+    ctx.beginPath(); ctx.moveTo(padL, botY); ctx.lineTo(W - padR, botY); ctx.stroke();
+    groups.forEach((g, idx) => {
+      const gx = padL + idx * gw + gw / 2;
+      const hA = Math.min(ch, (Math.max(0, g.a) / Math.max(1, g.max)) * ch);
+      const hB = Math.min(ch, (Math.max(0, g.b) / Math.max(1, g.max)) * ch);
+      ctx.fillStyle = COL_A;
+      rrect(gx - bw - 4, botY - hA, bw, Math.max(2, hA), 4);
+      ctx.fillStyle = COL_B;
+      rrect(gx + 4, botY - hB, bw, Math.max(2, hB), 4);
+      text(`${Math.round(g.a)}${g.suf}`, gx - bw / 2 - 4, botY - hA - 10, 10.5, '#fff', 'center', true);
+      text(`${Math.round(g.b)}${g.suf}`, gx + bw / 2 + 4, botY - hB - 10, 10.5, '#bbf7d0', 'center', true);
+      text(g.lbl, gx, botY + 16, 11, COL_MUTED, 'center', true);
+    });
+    text('■ 工場A（単能工）', W - 220, 30, 10.5, COL_A, 'left', true);
+    text('■ 工場B（多能工）', W - 110, 30, 10.5, COL_B, 'left', true);
+  } else if (labId === '05') {
+    // Cumulative Profit Line Chart (教育あり vs 教育なし) with Crossover Marker
+    text(`累積利益の推移（1〜${c.horizon}カ月）— 短期負担と長期逆転`, W / 2, 16, 12.5, '#7dd3fc', 'center', true);
+    const padL = 58, padR = 24, topY = 40, botY = H - 36;
+    const cw = W - padL - padR, ch = botY - topY;
+    const allVals = c.series.flatMap(r => [r.cumNoTrain, r.cumTrain]);
+    const minV = Math.min(0, ...allVals);
+    const maxV = Math.max(200, ...allVals) * 1.12;
+    const span = Math.max(1, maxV - minV);
+    const xOf = (m) => padL + ((m - 1) / Math.max(1, c.horizon - 1)) * cw;
+    const yOf = (v) => topY + (1 - (v - minV) / span) * ch;
+
+    // Grid
+    ctx.strokeStyle = COL_GRID;
+    for (let g = 0; g <= 4; g++) {
+      const y = topY + (g / 4) * ch;
+      ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W - padR, y); ctx.stroke();
+      const val = maxV - (g / 4) * span;
+      text(`${Math.round(val)}万`, padL - 6, y, 10, COL_MUTED, 'right');
+    }
+
+    // No-training line (Blue dashed)
+    ctx.strokeStyle = COL_A; ctx.lineWidth = 2.4; ctx.setLineDash([5, 4]);
+    ctx.beginPath();
+    c.series.forEach((r, i) => { i === 0 ? ctx.moveTo(xOf(r.month), yOf(r.cumNoTrain)) : ctx.lineTo(xOf(r.month), yOf(r.cumNoTrain)); });
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Training line (Green solid)
+    ctx.strokeStyle = COL_B; ctx.lineWidth = 3;
+    ctx.beginPath();
+    c.series.forEach((r, i) => { i === 0 ? ctx.moveTo(xOf(r.month), yOf(r.cumTrain)) : ctx.lineTo(xOf(r.month), yOf(r.cumTrain)); });
+    ctx.stroke();
+
+    // Crossover / Payback marker
+    if (c.paybackMonth !== null) {
+      const row = c.series[c.paybackMonth - 1];
+      const mx = xOf(row.month), my = yOf(row.cumTrain);
+      ctx.fillStyle = '#fbbf24';
+      ctx.beginPath(); ctx.arc(mx, my, 6.5, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
+      text(`★ 逆転・回収 (${c.paybackMonth}カ月目)`, Math.min(W - 95, Math.max(padL + 70, mx)), Math.max(topY + 14, my - 18), 11, '#fde68a', 'center', true);
+    } else {
+      text('⚠ 期間内に投資未回収', W - padR - 8, topY + 14, 11, '#fca5a5', 'right', true);
+    }
+
+    // X labels
+    const step = c.horizon <= 12 ? 1 : c.horizon <= 24 ? 3 : 6;
+    for (let m = 1; m <= c.horizon; m += step) {
+      text(`${m}M`, xOf(m), botY + 14, 10, COL_MUTED, 'center');
+    }
+    text('--- 教育なし', padL + 6, 30, 10.5, COL_A, 'left', true);
+    text('━━ 教育あり', padL + 90, 30, 10.5, COL_B, 'left', true);
+  } else if (labId === '06') {
+    // Sankey Money Flow Diagram: 売上高 -> 外部購入費用 + 付加価値 -> 人件費 + その他内部費用 + 利益
+    text('お金の流れ（サンキー図：月間金額と一人当たり平均）', W / 2, 18, 12.5, '#7dd3fc', 'center', true);
+    const padX = 22, topY = 44, flowH = H - 72;
+    const total = Math.max(1, c.sales);
+    const col1X = padX, colW = Math.min(96, W * 0.16);
+    const col2X = W * 0.43 - colW / 2;
+    const col3X = W - padX - colW;
+
+    const hSales = flowH;
+    const extFrac = Math.min(1, c.externalCost / total);
+    const vaFrac = Math.max(0, 1 - extFrac);
+    const hExt = hSales * extFrac;
+    const hVa = hSales * vaFrac;
+
+    const drawRibbon = (x1, y1a, y1b, x2, y2a, y2b, fill) => {
+      const mx = (x1 + x2) / 2;
+      ctx.fillStyle = fill;
+      ctx.beginPath();
+      ctx.moveTo(x1, y1a);
+      ctx.bezierCurveTo(mx, y1a, mx, y2a, x2, y2a);
+      ctx.lineTo(x2, y2b);
+      ctx.bezierCurveTo(mx, y2b, mx, y1b, x1, y1b);
+      ctx.closePath();
+      ctx.fill();
+    };
+
+    // Column 1: Sales
+    ctx.fillStyle = COL_A;
+    rrect(col1X, topY, colW, hSales, 6);
+    text('売上高', col1X + colW / 2, topY + hSales / 2 - 14, 12, '#070d1a', 'center', true);
+    text(`${c.sales}万円`, col1X + colW / 2, topY + hSales / 2 + 4, 13, '#070d1a', 'center', true);
+    text(`(${c.salesPerEmp.toFixed(0)}万/人)`, col1X + colW / 2, topY + hSales / 2 + 20, 10, '#0f172a', 'center', true);
+
+    // Column 2: External Cost (top) + Value Added (bottom)
+    const gap = 8;
+    const yExt = topY;
+    const hExtDraw = Math.max(18, hExt - gap / 2);
+    const yVa = yExt + hExtDraw + gap;
+    const hVaDraw = Math.max(18, topY + hSales - yVa);
+
+    drawRibbon(col1X + colW, topY, topY + hExt, col2X, yExt, yExt + hExtDraw, 'rgba(100, 116, 139, 0.35)');
+    drawRibbon(col1X + colW, topY + hExt, topY + hSales, col2X, yVa, yVa + hVaDraw, 'rgba(34, 197, 94, 0.32)');
+
+    ctx.fillStyle = '#475569';
+    rrect(col2X, yExt, colW, hExtDraw, 6);
+    text('外部購入費', col2X + colW / 2, yExt + hExtDraw / 2 - 7, 11, '#fff', 'center', true);
+    text(`${c.externalCost}万円`, col2X + colW / 2, yExt + hExtDraw / 2 + 9, 11.5, '#e2e8f0', 'center', true);
+
+    ctx.fillStyle = c.valueAdded > 0 ? COL_B : COL_RED;
+    rrect(col2X, yVa, colW, hVaDraw, 6);
+    text('付加価値', col2X + colW / 2, yVa + hVaDraw / 2 - 10, 11.5, '#070d1a', 'center', true);
+    text(`${c.valueAdded}万円`, col2X + colW / 2, yVa + hVaDraw / 2 + 6, 12, '#070d1a', 'center', true);
+    text(`(${c.vaPerEmp.toFixed(0)}万/人)`, col2X + colW / 2, yVa + hVaDraw / 2 + 20, 10, '#0f172a', 'center', true);
+
+    // Column 3: Labor + Other Internal + Profit
+    const vaBase = Math.max(1, c.laborCost + c.otherInternal + Math.max(0, c.profit));
+    const segs = [
+      { lbl: '人件費', val: c.laborCost, col: COL_C, rib: 'rgba(245, 158, 11, 0.32)' },
+      { lbl: 'その他内部費', val: c.otherInternal, col: COL_PURP, rib: 'rgba(167, 139, 250, 0.32)' },
+      { lbl: c.profit >= 0 ? '利益' : '赤字', val: Math.abs(c.profit), col: c.profit >= 0 ? '#10b981' : COL_RED, rib: c.profit >= 0 ? 'rgba(16, 185, 129, 0.35)' : 'rgba(239, 68, 68, 0.35)' }
+    ];
+    let curY3 = topY;
+    let curY2 = yVa;
+    const usableH3 = hSales - 12;
+    segs.forEach((sg, idx) => {
+      const sh = Math.max(28, (sg.val / vaBase) * usableH3);
+      const srcH = (sg.val / vaBase) * hVaDraw;
+      drawRibbon(col2X + colW, curY2, curY2 + srcH, col3X, curY3, curY3 + sh, sg.rib);
+      ctx.fillStyle = sg.col;
+      rrect(col3X, curY3, colW, sh, 6);
+      text(sg.lbl, col3X + colW / 2, curY3 + sh / 2 - 7, 10.5, '#070d1a', 'center', true);
+      text(`${sg.lbl === '赤字' ? '-' : ''}${sg.val}万`, col3X + colW / 2, curY3 + sh / 2 + 8, 11, '#070d1a', 'center', true);
+      curY3 += sh + 6;
+      curY2 += srcH;
+    });
+    text(`労働分配率: ${c.laborShare !== null ? c.laborShare.toFixed(1) + '%' : '算出不可'}`, W / 2, H - 14, 11.5, '#fde68a', 'center', true);
+  } else if (labId === '07') {
+    // Cumulative Cash Flow Curve (0..60 months)
+    text('自動化投資の累積キャッシュフロー推移（0〜60カ月）', W / 2, 16, 12.5, '#7dd3fc', 'center', true);
+    const padL = 56, padR = 24, topY = 38, botY = H - 34;
+    const cw = W - padL - padR, ch = botY - topY;
+    const vals = c.cfSeries.map(p => p.cumCF);
+    const minV = Math.min(-c.capex * 1.1, ...vals, -100);
+    const maxV = Math.max(200, ...vals) * 1.15;
+    const span = Math.max(1, maxV - minV);
+    const xOf = (m) => padL + (m / 60) * cw;
+    const yOf = (v) => topY + (1 - (v - minV) / span) * ch;
+
+    // Zero baseline
+    const zY = yOf(0);
+    ctx.strokeStyle = 'rgba(255,255,255,0.45)'; ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.moveTo(padL, zY); ctx.lineTo(W - padR, zY); ctx.stroke();
+    text('0万円', padL - 6, zY, 10, '#fff', 'right', true);
+
+    // Grid
+    ctx.strokeStyle = COL_GRID; ctx.lineWidth = 1;
+    [minV, maxV].forEach(v => {
+      const y = yOf(v);
+      ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W - padR, y); ctx.stroke();
+      text(`${Math.round(v)}万`, padL - 6, y, 10, COL_MUTED, 'right');
+    });
+
+    // Cashflow line
+    ctx.strokeStyle = c.netMonthly > 0 ? COL_B : COL_RED;
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    c.cfSeries.forEach((p, i) => { i === 0 ? ctx.moveTo(xOf(p.month), yOf(p.cumCF)) : ctx.lineTo(xOf(p.month), yOf(p.cumCF)); });
+    ctx.stroke();
+
+    // Payback marker
+    if (c.paybackMonths !== null && c.paybackMonths <= 60) {
+      const px = xOf(c.paybackMonths);
+      ctx.fillStyle = '#fbbf24';
+      ctx.beginPath(); ctx.arc(px, zY, 6.5, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
+      text(`★ 投資回収 ${c.paybackMonths.toFixed(1)}カ月`, Math.min(W - 90, Math.max(padL + 75, px)), zY - 18, 11, '#fde68a', 'center', true);
+    } else if (c.paybackMonths === null) {
+      text('⚠ 回収不可（月間正味改善額 ≦ 0）', W - padR - 6, topY + 14, 11.5, '#fca5a5', 'right', true);
+    } else {
+      text(`回収まで ${c.paybackMonths.toFixed(0)}カ月（5年超）`, W - padR - 6, topY + 14, 11, '#fde68a', 'right', true);
+    }
+
+    for (let m = 0; m <= 60; m += 12) {
+      text(`${m}カ月`, xOf(m), botY + 14, 10, COL_MUTED, 'center');
+    }
+  } else if (labId === '08') {
+    // 3-Factory A/B/C Grouped Multi-Metric Chart
+    text('3工場（A:利益率重視 / B:利益額重視 / C:生産性重視）の指標比較', W / 2, 16, 12, '#7dd3fc', 'center', true);
+    const metrics = [
+      { key: 'profit', lbl: '利益額(万)', get: f => f.profit, max: Math.max(350, ...c.facs.map(f => Math.abs(f.profit))) * 1.15, fmt: v => `${Math.round(v)}` },
+      { key: 'margin', lbl: '利益率(%)', get: f => f.margin, max: 30, fmt: v => `${v.toFixed(1)}%` },
+      { key: 'productivity', lbl: '一人利益(万)', get: f => f.profitPerEmp, max: Math.max(30, ...c.facs.map(f => Math.abs(f.profitPerEmp))) * 1.15, fmt: v => `${v.toFixed(1)}` },
+      { key: 'otd', lbl: '受注充足(%)', get: f => f.otd, max: 110, fmt: v => `${Math.round(v)}%` },
+      { key: 'wip', lbl: '在庫量(個)', get: f => f.wip, max: Math.max(50, ...c.facs.map(f => f.wip)) * 1.15, fmt: v => `${Math.round(v)}` }
+    ];
+    const padL = 18, padR = 16, topY = 44, botY = H - 34, ch = botY - topY;
+    const gw = (W - padL - padR) / metrics.length;
+    const bw = Math.min(24, gw * 0.24);
+    ctx.strokeStyle = COL_GRID;
+    ctx.beginPath(); ctx.moveTo(padL, botY); ctx.lineTo(W - padR, botY); ctx.stroke();
+
+    metrics.forEach((m, idx) => {
+      const gx = padL + idx * gw + gw / 2;
+      const isGoal = state.goal === m.key;
+      if (isGoal) {
+        ctx.fillStyle = 'rgba(245, 158, 11, 0.10)';
+        rrect(padL + idx * gw + 4, topY - 8, gw - 8, ch + 34, 6);
+      }
+      c.facs.forEach((f, fi) => {
+        const val = m.get(f);
+        const bh = Math.min(ch, (Math.max(0, val) / Math.max(1, m.max)) * ch);
+        const bx = gx + (fi - 1) * (bw + 3) - bw / 2;
+        ctx.fillStyle = val < 0 ? COL_RED : f.color;
+        rrect(bx, botY - bh, bw, Math.max(2, bh), 3);
+        text(m.fmt(val), bx + bw / 2, botY - bh - 9, 9.5, '#fff', 'center', true);
+      });
+      text(isGoal ? `★${m.lbl}` : m.lbl, gx, botY + 15, 10.5, isGoal ? '#fde68a' : COL_MUTED, 'center', true);
+    });
+    text('■ 工場A(利益率重視)', 20, 30, 10, COL_A, 'left', true);
+    text('■ 工場B(利益額重視)', 145, 30, 10, COL_B, 'left', true);
+    text('■ 工場C(生産性重視)', 270, 30, 10, COL_C, 'left', true);
+  }
+
+  ctx.restore();
+}
+
+/* ============================================================================
+ * note 16:9 (1280 x 720) Publication Card PNG Generator
+ * Clean Japanese typography, zero UI clutter, ready to paste into note articles!
+ * ============================================================================ */
+function exportNote16x9PNG(labId, state, computed, baseComputed) {
+  const meta = V4_LAB_META.find(m => m.id === labId);
+  const lab = V4_LABS[labId];
+  const exp = lab.explain(state, computed);
+  const kpis = lab.kpis(state, computed, baseComputed);
+
+  const canvas = document.createElement('canvas');
+  canvas.width = 1280;
+  canvas.height = 720;
+  const ctx = canvas.getContext('2d');
+
+  // Background gradient
+  const grad = ctx.createLinearGradient(0, 0, 1280, 720);
+  grad.addColorStop(0, '#070d1a');
+  grad.addColorStop(1, '#0e1b34');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 1280, 720);
+
+  // Accent top bar
+  const topGrad = ctx.createLinearGradient(0, 0, 1280, 0);
+  topGrad.addColorStop(0, '#38bdf8');
+  topGrad.addColorStop(0.5, '#22c55e');
+  topGrad.addColorStop(1, '#f59e0b');
+  ctx.fillStyle = topGrad;
+  ctx.fillRect(0, 0, 1280, 6);
+
+  // Header metadata
+  ctx.fillStyle = '#38bdf8';
+  ctx.font = `bold 18px ${V4_JP_FONT}`;
+  ctx.fillText(`LAB ${labId} ｜ note ${meta.noteNo} 連動`, 40, 44);
+  ctx.fillStyle = '#94a3b8';
+  ctx.textAlign = 'right';
+  ctx.font = `bold 16px ${V4_JP_FONT}`;
+  ctx.fillText('WORKFORCE STUDIO 3D V4.0 — MANAGEMENT LAB EDITION', 1240, 44);
+  ctx.textAlign = 'left';
+
+  // Big Question Title
+  ctx.fillStyle = '#ffffff';
+  ctx.font = `bold 32px ${V4_JP_FONT}`;
+  ctx.fillText(meta.question, 40, 92);
+
+  // Left: Main Chart Box (720 x 430)
+  ctx.save();
+  ctx.translate(40, 124);
+  ctx.strokeStyle = '#233860';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(0, 0, 730, 430);
+  drawLabChart(ctx, 730, 430, labId, state, computed);
+  ctx.restore();
+
+  // Right: Key Metrics Cards (450px wide)
+  const rx = 800, rw = 440;
+  ctx.fillStyle = '#7dd3fc';
+  ctx.font = `bold 18px ${V4_JP_FONT}`;
+  ctx.fillText('主要な実験結果', rx, 142);
+
+  kpis.slice(0, 4).forEach((k, idx) => {
+    const ky = 158 + idx * 96;
+    ctx.fillStyle = '#111e38';
+    ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect(rx, ky, rw, 84, 10);
+    else ctx.rect(rx, ky, rw, 84);
+    ctx.fill();
+    ctx.strokeStyle = k.cls === 'fac-b' || k.cls === 'good' ? '#22c55e' : k.cls === 'bad' ? '#ef4444' : k.cls === 'fac-c' || k.cls === 'warn' ? '#f59e0b' : '#38bdf8';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.fillStyle = '#94a3b8';
+    ctx.font = `bold 14px ${V4_JP_FONT}`;
+    ctx.fillText(k.lbl, rx + 16, ky + 24);
+
+    ctx.fillStyle = '#ffffff';
+    ctx.font = `bold 26px ${V4_JP_FONT}`;
+    ctx.fillText(k.num, rx + 16, ky + 56);
+
+    ctx.fillStyle = '#c3d3f0';
+    ctx.font = `12px ${V4_JP_FONT}`;
+    ctx.fillText(k.sub || '', rx + 16, ky + 75);
+  });
+
+  // Bottom Takeaway Banner
+  ctx.fillStyle = 'rgba(14, 165, 233, 0.14)';
+  ctx.beginPath();
+  if (ctx.roundRect) ctx.roundRect(40, 574, 1200, 100, 10);
+  else ctx.rect(40, 574, 1200, 100);
+  ctx.fill();
+  ctx.strokeStyle = '#38bdf8';
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+
+  ctx.fillStyle = '#7dd3fc';
+  ctx.font = `bold 16px ${V4_JP_FONT}`;
+  ctx.fillText('実験の結論・ポイント', 58, 600);
+
+  // Word-wrap Japanese text cleanly
+  const wrapJP = (str, maxW, font) => {
+    ctx.font = font;
+    const lines = [];
+    let cur = '';
+    for (const ch of str) {
+      if (ctx.measureText(cur + ch).width > maxW) { lines.push(cur); cur = ch; }
+      else cur += ch;
+    }
+    if (cur) lines.push(cur);
+    return lines;
+  };
+  const summaryLines = wrapJP(exp.what + ' ' + exp.conclusion, 1160, `15px ${V4_JP_FONT}`);
+  ctx.fillStyle = '#f1f6ff';
+  summaryLines.slice(0, 2).forEach((ln, i) => ctx.fillText(ln, 58, 628 + i * 24));
+
+  // Disclaimer footer
+  ctx.fillStyle = '#64748b';
+  ctx.font = `12px ${V4_JP_FONT}`;
+  ctx.fillText('※教育用仮想データによるシミュレーション結果であり、実際の工場経営判断を保証するものではありません。', 40, 700);
+
+  const link = document.createElement('a');
+  link.download = `workforce_studio_v4_lab${labId}_note16x9.png`;
+  link.href = canvas.toDataURL('image/png');
+  link.click();
+}
+
+function exportGraphOnlyPNG(labId, state, computed) {
+  const canvas = document.createElement('canvas');
+  canvas.width = 960;
+  canvas.height = 540;
+  const ctx = canvas.getContext('2d');
+  drawLabChart(ctx, 960, 540, labId, state, computed);
+  const link = document.createElement('a');
+  link.download = `workforce_studio_v4_lab${labId}_graph.png`;
+  link.href = canvas.toDataURL('image/png');
+  link.click();
+}
+
+function copyTextSafe(text, onDone) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => onDone(true)).catch(() => fallbackCopy(text, onDone));
+  } else {
+    fallbackCopy(text, onDone);
+  }
+}
+
+function fallbackCopy(text, onDone) {
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    const ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    onDone(ok);
+  } catch (e) {
+    onDone(false);
+  }
+}
+
+/* ============================================================================
+ * v4_shell.js
+ * WORKFORCE STUDIO 3D V4.0 — MANAGEMENT LAB EDITION
+ * Complete UI controller, URL routing (?lab=01..08, ?lab=free, ?lab=home),
+ * real-time lab interaction, 3D/2D animation loop, before/after diffing,
+ * note PNG/table/text/JSON export, and lazy V3.0 Free Simulation mounting.
+ * ============================================================================ */
+
+class WorkforceStudioV4App {
+  constructor() {
+    this.mode = 'home'; // 'home' | 'lab' | 'free'
+    this.currentLabId = '01';
+    this.labStates = {};
+    this.baseComputed = {};
+    this.visited = {};
+    this.showBA = false;
+    this.activePresetIdx = {};
+    this.stage3D = null;
+    this.v3Mounted = false;
+    this._rafId = null;
+    this._lastTs = 0;
+    this._toastTimer = null;
+
+    // Initialize default states and base snapshots for all 8 LABs
+    V4_LAB_META.forEach(m => {
+      const def = V4_LABS[m.id];
+      this.labStates[m.id] = Object.assign({}, def.defaults);
+      this.baseComputed[m.id] = def.compute(def.defaults);
+      this.activePresetIdx[m.id] = 0;
+    });
+
+    this._loadProgress();
+  }
+
+  mount(rootEl) {
+    this.root = rootEl;
+    this.root.innerHTML = `
+      <div id="v4-root" class="v4-mode-lab">
+        <header class="v4-topbar">
+          <div class="v4-brand" id="v4-brand-home" title="LAB一覧へ戻る">
+            <div class="v4-logo">W4</div>
+            <div class="v4-brand-text">
+              <h1>WORKFORCE STUDIO 3D <span>V4.0</span></h1>
+              <div class="sub">MANAGEMENT LAB EDITION — 工場経営・人財育成・利益最大化 教育シミュレーター</div>
+            </div>
+          </div>
+          <nav class="v4-nav-strip" id="v4-nav-strip" aria-label="ラボ切替">
+            <button class="v4-nav-btn" data-route="home">HOME</button>
+            ${V4_LAB_META.map(m => `<button class="v4-nav-btn" data-route="${m.id}">LAB ${m.id}</button>`).join('')}
+            <button class="v4-nav-btn free-btn" data-route="free">FREE SIMULATION (V3.0)</button>
+          </nav>
+        </header>
+        <main id="v4-lab-host"></main>
+        <div id="v4-free-view"></div>
+        <div class="v4-toast" id="v4-toast" role="status" aria-live="polite"></div>
+        <input type="file" id="v4-json-file-input" accept="application/json,.json" style="display:none" />
+      </div>
+    `;
+
+    this.elRoot = document.getElementById('v4-root');
+    this.elLabHost = document.getElementById('v4-lab-host');
+    this.elFreeView = document.getElementById('v4-free-view');
+    this.elToast = document.getElementById('v4-toast');
+    this.elFileInput = document.getElementById('v4-json-file-input');
+
+    this._bindGlobalEvents();
+    this._applyInitialRoute();
+    this._startLoop();
+  }
+
+  _loadProgress() {
+    try {
+      const raw = localStorage.getItem('workforce_studio_v4_progress');
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object' && parsed.visited) {
+          this.visited = parsed.visited;
+        }
+      }
+    } catch (e) {}
+  }
+
+  _saveProgress() {
+    try {
+      localStorage.setItem('workforce_studio_v4_progress', JSON.stringify({
+        visited: this.visited,
+        updatedAt: Date.now()
+      }));
+    } catch (e) {}
+  }
+
+  _toast(msg) {
+    if (!this.elToast) return;
+    this.elToast.textContent = msg;
+    this.elToast.classList.add('show');
+    if (this._toastTimer) clearTimeout(this._toastTimer);
+    this._toastTimer = setTimeout(() => {
+      this.elToast.classList.remove('show');
+    }, 2600);
+  }
+
+  _bindGlobalEvents() {
+    document.getElementById('v4-brand-home').addEventListener('click', () => {
+      this.navigate('home');
+    });
+
+    document.getElementById('v4-nav-strip').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-route]');
+      if (!btn) return;
+      this.navigate(btn.dataset.route);
+    });
+
+    this.elFileInput.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        this._importLabJSON(String(reader.result || ''));
+      };
+      reader.readAsText(file, 'utf-8');
+      this.elFileInput.value = '';
+    });
+
+    window.addEventListener('resize', () => {
+      if (this.mode === 'lab') {
+        this._renderChartOnly();
+        if (this.stage3D) this.stage3D.resize();
+      }
+    });
+
+    window.addEventListener('popstate', () => {
+      this._applyInitialRoute(true);
+    });
+  }
+
+  _parseRouteFromURL() {
+    let param = '';
+    try {
+      const qs = new URLSearchParams(window.location.search);
+      param = (qs.get('lab') || '').trim().toLowerCase();
+    } catch (e) {}
+    if (!param && window.location.hash) {
+      const m = window.location.hash.match(/lab=([a-z0-9]+)/i);
+      if (m) param = m[1].toLowerCase();
+    }
+    if (param === 'free' || param === 'v3') return 'free';
+    if (param === 'home' || param === '') return 'home';
+    const num = param.replace(/^lab/, '').padStart(2, '0');
+    if (V4_LABS[num]) return num;
+    return 'home';
+  }
+
+  _applyInitialRoute(fromPop = false) {
+    const route = this._parseRouteFromURL();
+    this.navigate(route, { skipHistory: fromPop });
+  }
+
+  navigate(route, opts = {}) {
+    if (!opts.skipHistory) {
+      try {
+        const url = new URL(window.location.href);
+        if (route === 'home') {
+          url.searchParams.delete('lab');
+        } else {
+          url.searchParams.set('lab', route);
+        }
+        window.history.replaceState({}, '', url.toString());
+      } catch (e) {
+        try { window.location.hash = route === 'home' ? '' : `lab=${route}`; } catch (e2) {}
+      }
+    }
+
+    document.querySelectorAll('#v4-nav-strip .v4-nav-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.route === route);
+    });
+
+    if (route === 'free') {
+      this.mode = 'free';
+      document.body.classList.remove('v4-mode-lab');
+      document.body.classList.add('v4-mode-free');
+      this.elRoot.classList.remove('v4-mode-lab');
+      this.elRoot.classList.add('v4-mode-free');
+      if (this.stage3D && this.stage3D.dispose) this.stage3D.dispose();
+      this.stage3D = null;
+      this._ensureV3Mounted();
+      if (window.appV3) window.appV3._v4Paused = false;
+      window.scrollTo(0, 0);
+      return;
+    }
+
+    if (window.appV3) window.appV3._v4Paused = true;
+    document.body.classList.remove('v4-mode-free');
+    document.body.classList.add('v4-mode-lab');
+    this.elRoot.classList.remove('v4-mode-free');
+    this.elRoot.classList.add('v4-mode-lab');
+
+    if (route === 'home') {
+      this.mode = 'home';
+      if (this.stage3D && this.stage3D.dispose) this.stage3D.dispose();
+      this.stage3D = null;
+      this._renderHome();
+      window.scrollTo(0, 0);
+      return;
+    }
+
+    if (V4_LABS[route]) {
+      this.mode = 'lab';
+      this.currentLabId = route;
+      this.visited[route] = true;
+      this._saveProgress();
+      this._renderLabView(route);
+      window.scrollTo(0, 0);
+    }
+  }
+
+  _ensureV3Mounted() {
+    if (this.v3Mounted) return;
+    if (typeof WorkforceStudioV3App === 'function') {
+      window.appV3 = new WorkforceStudioV3App();
+      window.appV3.mount(this.elFreeView);
+      this.v3Mounted = true;
+    }
+  }
+
+  _formatDelta(k) {
+    if (k.diff === undefined || k.diff === null || isNaN(k.diff) || Math.abs(k.diff) < 0.05) {
+      return { text: '初期条件と同じ', tone: 'flat' };
+    }
+    const sign = k.diff > 0 ? '+' : '';
+    const numStr = Math.abs(k.diff) >= 10 || Number.isInteger(k.diff)
+      ? Math.round(k.diff).toLocaleString()
+      : k.diff.toFixed(1);
+    const arrow = k.diff > 0 ? '▲ ' : '▼ ';
+    const good = k.invertGood ? (k.diff < 0) : (k.diff > 0);
+    return {
+      text: `${arrow}${sign}${numStr}${k.unit || ''}（初期比）`,
+      tone: good ? 'up' : 'down'
+    };
+  }
+
+  _tableToMarkdown(rows) {
+    if (!Array.isArray(rows) || rows.length === 0) return '';
+    const header = '| ' + rows[0].join(' | ') + ' |';
+    const sep = '| ' + rows[0].map(() => '---').join(' | ') + ' |';
+    const body = rows.slice(1).map(r => '| ' + r.join(' | ') + ' |');
+    return [header, sep, ...body].join('\n');
+  }
+
+  /* ==========================================================================
+   * HOME DIRECTORY VIEW
+   * ========================================================================== */
+  _renderHome() {
+    const visitedCount = Object.keys(this.visited).filter(k => this.visited[k]).length;
+    this.elLabHost.innerHTML = `
+      <div class="v4-home-wrap">
+        <section class="v4-hero">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+            <span class="v4-lab-badge">WORKFORCE STUDIO 3D V4.0</span>
+            <span class="v4-note-badge">note 連載 第3回〜第10回 完全連動</span>
+            <span class="v4-note-badge" style="color:#86efac;border-color:rgba(34,197,94,0.35);background:rgba(34,197,94,0.1);">完全オフライン動作</span>
+          </div>
+          <h2>「常識」を疑い、工場経営の本質を体験する8つの実験室</h2>
+          <p>
+            利益率・設備稼働率・忙しさ・多能工化・人財教育・付加価値・自動化投資・管理職の目標——。
+            一般的に正しいと思われている考え方が、条件によっては利益や現場を悪化させる仕組みを、
+            3D工場とグラフで直感的に体験できます。
+          </p>
+          <div class="v4-hero-stats">
+            <div class="v4-stat-pill">体験済みラボ：<b>${visitedCount} / 8</b></div>
+            <div class="v4-stat-pill">初期比較条件プリセット完備</div>
+            <div class="v4-stat-pill">note用 16:9 PNG / 比較表 / JSON出力対応</div>
+            <button class="v4-nav-btn active" id="v4-start-lab01" style="padding:7px 16px;font-size:12px;">▶ LAB 01 から始める</button>
+          </div>
+        </section>
+
+        <div class="v4-lab-grid">
+          ${V4_LAB_META.map(m => {
+            const done = !!this.visited[m.id];
+            return `
+              <article class="v4-lab-card" data-open-lab="${m.id}" tabindex="0" role="button">
+                <div class="v4-lab-card-top">
+                  <span class="v4-lab-badge">LAB ${m.id}</span>
+                  <span class="v4-note-badge">note ${m.noteNo}</span>
+                  <span class="v4-note-badge" style="color:#a5f3fc;border-color:rgba(56,189,248,0.40);background:rgba(56,189,248,0.12);">3D工場モデル主役</span>
+                </div>
+                <h3>${m.question}</h3>
+                <p>${m.learn}</p>
+                <div class="v4-lab-card-foot">
+                  <span>テーマ：${m.short}</span>
+                  <span style="color:${done ? '#4ade80' : '#38bdf8'};font-weight:700;">${done ? '✓ 体験済み・再開 →' : '実験を開く →'}</span>
+                </div>
+              </article>
+            `;
+          }).join('')}
+        </div>
+
+        <section class="v4-free-card">
+          <div>
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap;">
+              <span class="v4-lab-badge" style="background:rgba(245,158,11,0.18);border-color:rgba(245,158,11,0.5);color:#fde68a;">FREE SIMULATION MODE</span>
+              <span class="v4-note-badge">既存 V3.0 全機能搭載 ＋ 多能工化率整合性修正済み</span>
+            </div>
+            <h3>自由シミュレーションモード（WORKFORCE STUDIO 3D V3.0 統合版）</h3>
+            <p>
+              4工程・12工程の3Dリアルタイム工場、管理会計（PL/BS/CF・労働分配率・損益分岐点・ROIC）、
+              1〜100名人員カーブ、8つの経営チャレンジ、条件A/B比較を自由に試せます。
+            </p>
+          </div>
+          <button class="v4-nav-btn free-btn" id="v4-open-free" style="padding:11px 20px;font-size:13px;">FREE SIMULATION を開く →</button>
+        </section>
+
+        <footer class="v4-footer-note">
+          ※本アプリは工場経営・管理会計・生産管理・人財育成の考え方を直感的に理解するための教育用シミュレーターです。
+          表示される数値・モデルは教育用の仮想データに基づいており、実際の企業経営や投資判断の結果を保証するものではありません。
+        </footer>
+      </div>
+    `;
+
+    document.getElementById('v4-start-lab01').addEventListener('click', () => this.navigate('01'));
+    document.getElementById('v4-open-free').addEventListener('click', () => this.navigate('free'));
+    this.elLabHost.querySelectorAll('[data-open-lab]').forEach(card => {
+      card.addEventListener('click', () => this.navigate(card.dataset.openLab));
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); this.navigate(card.dataset.openLab); }
+      });
+    });
+  }
+
+  /* ==========================================================================
+   * UNIFIED LAB VIEW (LAB 01 - LAB 08)
+   * ========================================================================== */
+  _renderLabView(labId) {
+    const meta = V4_LAB_META.find(m => m.id === labId);
+    const def = V4_LABS[labId];
+    const num = parseInt(labId, 10);
+    const prevId = num > 1 ? String(num - 1).padStart(2, '0') : null;
+    const nextId = num < 8 ? String(num + 1).padStart(2, '0') : null;
+
+    this.elLabHost.innerHTML = `
+      <div class="v4-lab-wrap">
+        <!-- 上部：今回の問い -->
+        <section class="v4-question-banner">
+          <div class="v4-q-meta">
+            <span class="v4-lab-badge">LAB ${labId} / 08</span>
+            <span class="v4-note-badge">note 連載 ${meta.noteNo} 連動（?lab=${labId}）</span>
+            <span class="v4-note-badge" style="color:${meta.has3D ? '#a5f3fc' : '#fde68a'};border-color:${meta.has3D ? 'rgba(56,189,248,0.35)' : 'rgba(245,158,11,0.35)'};background:${meta.has3D ? 'rgba(56,189,248,0.1)' : 'rgba(245,158,11,0.1)'};">
+              ${meta.has3D ? '3D工場シミュレーション＋経営グラフ' : '経営指標・構造可視化グラフ'}
+            </span>
+          </div>
+          <h2 class="v4-q-title">${meta.question}</h2>
+          <p class="v4-q-sub">${meta.learn}</p>
+        </section>
+
+        <!-- ワンタッチ実験バー ＋ note掲載用出力バー -->
+        <section class="v4-action-toolbar">
+          <div class="v4-btn-group">
+            <button id="v4-btn-reset" class="primary">↺ 初期条件に戻す</button>
+            <button id="v4-btn-ba" class="${this.showBA ? 'active' : ''}">⇄ 条件変更前後の比較</button>
+            <button id="v4-btn-scroll-exp">📖 解説を表示</button>
+            ${prevId ? `<button id="v4-btn-prev">← LAB ${prevId}</button>` : ''}
+            ${nextId ? `<button id="v4-btn-next" class="primary">次の実験 (LAB ${nextId}) →</button>` : `<button id="v4-btn-to-free" class="primary">FREE SIMULATION へ →</button>`}
+            <button id="v4-btn-home">一覧へ</button>
+          </div>
+          <div class="v4-btn-group">
+            <button id="v4-btn-png16x9" title="note見出し・記事貼り付け用の16:9結果画像を保存">🖼 16:9 PNG保存</button>
+            <button id="v4-btn-pnggraph" title="グラフ単体のPNG画像を保存">📊 グラフPNG</button>
+            <button id="v4-btn-copy-table" title="Markdown比較表をクリップボードにコピー">📋 比較表コピー</button>
+            <button id="v4-btn-copy-exp" title="結果解説テキストをクリップボードにコピー">📝 解説コピー</button>
+            <button id="v4-btn-json-save" title="現在の実験条件をJSONで保存">💾 JSON保存</button>
+            <button id="v4-btn-json-load" title="保存した実験条件JSONを読み込む">📂 JSON読込</button>
+          </div>
+        </section>
+
+        <!-- おすすめ実験プリセット3種 -->
+        <section class="v4-preset-bar" id="v4-preset-bar">
+          <span class="v4-preset-label">★ おすすめ実験：</span>
+          ${def.presets.map((p, idx) => `
+            <button class="v4-preset-btn ${this.activePresetIdx[labId] === idx ? 'active' : ''}" data-preset="${idx}">${idx + 1}. ${p.name}</button>
+          `).join('')}
+        </section>
+
+        <!-- 教育演出スポットライト -->
+        <div class="v4-spotlight" id="v4-spotlight"></div>
+
+        <!-- 条件変更前後の比較パネル -->
+        <section class="v4-ba-panel ${this.showBA ? 'open' : ''}" id="v4-ba-panel"></section>
+
+        <!-- HERO：3D工場モデル主役ステージ（左ワイド） ＋ リアルタイム操作＆KPI（右ドック） -->
+        <section class="v4-lab-main">
+          <div class="v4-card" style="padding:10px;">
+            <div class="v4-card-head" style="margin-bottom:8px;">
+              <div class="v4-card-title">🏭 3D工場リアルタイムシミュレーション（LAB ${labId} 専用3Dシーン）</div>
+              <div style="display:flex;gap:10px;font-size:11px;color:#94a3b8;">
+                <span style="color:#38bdf8;">■ 工場A / 基準</span>
+                <span style="color:#22c55e;">■ 工場B / 改善</span>
+                ${labId === '08' ? '<span style="color:#f59e0b;">■ 工場C</span>' : ''}
+              </div>
+            </div>
+            <div class="v4-stage-3d hero-3d" id="v4-stage-3d">
+              <canvas id="v4-gl-canvas"></canvas>
+              <canvas id="v4-hud-canvas"></canvas>
+              <div class="v4-stage-badge" id="v4-3d-badge">WebGL 3D LIVE</div>
+              <div class="v4-3d-cam-bar" id="v4-3d-cam-bar">
+                <button class="v4-3d-cam-btn active" data-cam="overview">全体俯瞰</button>
+                <button class="v4-3d-cam-btn" data-cam="front">正面</button>
+                <button class="v4-3d-cam-btn" data-cam="top">真上</button>
+                <button class="v4-3d-cam-btn" data-cam="left">左ズーム</button>
+                <button class="v4-3d-cam-btn" data-cam="right">右ズーム</button>
+                <button class="v4-3d-cam-btn" id="v4-3d-pause">⏸ 一時停止</button>
+              </div>
+              <div class="v4-3d-hint-pill">ドラッグ回転 ／ ホイール拡大縮小</div>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <!-- 操作エリア -->
+            <div class="v4-card">
+              <div class="v4-card-head">
+                <div class="v4-card-title">🎛 実験条件の操作</div>
+                <div style="font-size:11px;color:#38bdf8;">3D工場へ即時反映</div>
+              </div>
+              <div class="v4-ctrl-list" id="v4-ctrl-list"></div>
+            </div>
+
+            <!-- 結果エリア -->
+            <div class="v4-card">
+              <div class="v4-card-head">
+                <div class="v4-card-title">📌 重要指標（計算結果）</div>
+                <div style="font-size:11px;color:#94a3b8;">初期条件からの変化</div>
+              </div>
+              <div class="v4-kpi-grid" id="v4-kpi-grid"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 下段：定量グラフ ＋ 動的日本語解説 -->
+        <section class="v4-analytics-row">
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div class="v4-card">
+              <div class="v4-card-head">
+                <div class="v4-card-title">📊 定量データ・経営グラフ（3D連動）</div>
+                <div style="font-size:11px;color:#94a3b8;">数値の根拠をグラフで確認</div>
+              </div>
+              <div class="v4-chart-wrap" style="height:310px;">
+                <canvas id="v4-chart-canvas"></canvas>
+              </div>
+            </div>
+
+            ${labId === '04' ? `
+              <div class="v4-card">
+                <div class="v4-card-head">
+                  <div class="v4-card-title">🧩 スキルマトリクス（工場B：多能工化率の算出根拠）</div>
+                  <div style="font-size:11px;color:#94a3b8;" id="v4-matrix-sub"></div>
+                </div>
+                <div id="v4-matrix-wrap" style="overflow-x:auto;"></div>
+              </div>
+            ` : ''}
+
+            ${labId === '08' ? `
+              <div class="v4-card">
+                <div class="v4-card-head">
+                  <div class="v4-card-title">⚖️ 工場経営における7つの主要トレードオフ関係</div>
+                  <div style="font-size:11px;color:#94a3b8;">1つの指標だけを追うと別指標が悪化する構造</div>
+                </div>
+                <div class="v4-tradeoff-grid" id="v4-tradeoff-grid"></div>
+              </div>
+            ` : ''}
+          </div>
+
+          <section class="v4-card" id="v4-explain-section">
+            <div class="v4-card-head">
+              <div class="v4-card-title">💡 動的解説：なぜこの結果になったのか？</div>
+              <div style="font-size:11px;color:#94a3b8;">現在の計算結果に応じて自動生成</div>
+            </div>
+            <div class="v4-explain-grid" id="v4-explain-grid" style="grid-template-columns:1fr;"></div>
+          </section>
+        </section>
+
+        <!-- 専門用語の簡単解説（折りたたみ） -->
+        <details class="v4-details">
+          <summary>📘 この実験に出てくる専門用語の簡単解説（クリックで開閉）</summary>
+          <div class="v4-glossary-grid" id="v4-glossary-grid">
+            ${def.glossary.map(g => `
+              <div class="v4-gloss-item">
+                <b>${g.term}</b>
+                <p>${g.def}</p>
+              </div>
+            `).join('')}
+          </div>
+        </details>
+
+        <footer class="v4-footer-note">
+          ※本シミュレーションは教育用の仮想データ・簡略化モデルを用いて経営の仕組みを可視化しています。
+          実務では資金繰り・税務・減価償却・品質リスク・市場変化などを総合的に判断してください。
+        </footer>
+      </div>
+    `;
+
+    // Initialize 3D Stage for ALL 8 LABs (3D-First Architecture)
+    if (this.stage3D && this.stage3D.dispose) this.stage3D.dispose();
+    const glC = document.getElementById('v4-gl-canvas');
+    const hudC = document.getElementById('v4-hud-canvas');
+    this.stage3D = new Lab3DStage(glC, hudC);
+    if (labId === '08') { this.stage3D.dist = 30.5; this.stage3D.pitch = 0.46; }
+    else if (labId === '01' || labId === '05' || labId === '06') { this.stage3D.dist = 27.5; this.stage3D.pitch = 0.48; }
+    const badge = document.getElementById('v4-3d-badge');
+    if (badge) badge.textContent = this.stage3D.use2D ? '2D FALLBACK LIVE' : 'WebGL 3D LIVE';
+
+    const camBar = document.getElementById('v4-3d-cam-bar');
+    if (camBar) {
+      camBar.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-cam]');
+        if (btn && this.stage3D) {
+          camBar.querySelectorAll('button[data-cam]').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          this.stage3D.setCameraPreset(btn.dataset.cam);
+        }
+      });
+    }
+    const pauseBtn = document.getElementById('v4-3d-pause');
+    if (pauseBtn) {
+      pauseBtn.addEventListener('click', () => {
+        if (!this.stage3D) return;
+        this.stage3D.paused = !this.stage3D.paused;
+        pauseBtn.textContent = this.stage3D.paused ? '▶ 再生' : '⏸ 一時停止';
+        pauseBtn.classList.toggle('active', this.stage3D.paused);
+      });
+    }
+
+    this._renderControls(labId);
+    this._bindLabToolbar(labId, prevId, nextId);
+    this._updateLabOutputs(labId);
+  }
+
+  _bindLabToolbar(labId, prevId, nextId) {
+    const def = V4_LABS[labId];
+
+    document.getElementById('v4-btn-reset').addEventListener('click', () => {
+      this.labStates[labId] = Object.assign({}, def.defaults);
+      this.activePresetIdx[labId] = 0;
+      this._renderControls(labId);
+      this._updateLabOutputs(labId);
+      this._syncPresetButtons(labId);
+      this._toast('初期条件に戻しました');
+    });
+
+    document.getElementById('v4-btn-ba').addEventListener('click', (e) => {
+      this.showBA = !this.showBA;
+      e.currentTarget.classList.toggle('active', this.showBA);
+      const panel = document.getElementById('v4-ba-panel');
+      if (panel) panel.classList.toggle('open', this.showBA);
+    });
+
+    document.getElementById('v4-btn-scroll-exp').addEventListener('click', () => {
+      const el = document.getElementById('v4-explain-section');
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    if (prevId) {
+      document.getElementById('v4-btn-prev').addEventListener('click', () => this.navigate(prevId));
+    }
+    if (nextId) {
+      document.getElementById('v4-btn-next').addEventListener('click', () => this.navigate(nextId));
+    } else {
+      const btnFree = document.getElementById('v4-btn-to-free');
+      if (btnFree) btnFree.addEventListener('click', () => this.navigate('free'));
+    }
+    document.getElementById('v4-btn-home').addEventListener('click', () => this.navigate('home'));
+
+    // Presets
+    document.getElementById('v4-preset-bar').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-preset]');
+      if (!btn) return;
+      const idx = Number(btn.dataset.preset);
+      const p = def.presets[idx];
+      if (!p) return;
+      this.labStates[labId] = Object.assign({}, def.defaults, p.state);
+      this.activePresetIdx[labId] = idx;
+      this._renderControls(labId);
+      this._updateLabOutputs(labId);
+      this._syncPresetButtons(labId);
+      this._toast(`プリセット適用：${p.name}`);
+    });
+
+    // Note export tools
+    document.getElementById('v4-btn-png16x9').addEventListener('click', () => {
+      const s = this.labStates[labId];
+      const c = def.compute(s);
+      exportNote16x9PNG(labId, s, c, this.baseComputed[labId]);
+      this._toast('note掲載用 16:9 PNG画像を保存しました');
+    });
+
+    document.getElementById('v4-btn-pnggraph').addEventListener('click', () => {
+      const s = this.labStates[labId];
+      const c = def.compute(s);
+      exportGraphOnlyPNG(labId, s, c);
+      this._toast('グラフPNG画像を保存しました');
+    });
+
+    document.getElementById('v4-btn-copy-table').addEventListener('click', () => {
+      const s = this.labStates[labId];
+      const c = def.compute(s);
+      const rows = def.compareTable(s, c);
+      const md = this._tableToMarkdown(rows);
+      copyTextSafe(md, (ok) => this._toast(ok ? '比較表（Markdown）をコピーしました' : 'コピーに失敗しました'));
+    });
+
+    document.getElementById('v4-btn-copy-exp').addEventListener('click', () => {
+      const meta = V4_LAB_META.find(m => m.id === labId);
+      const s = this.labStates[labId];
+      const c = def.compute(s);
+      const exp = def.explain(s, c);
+      const txt = [
+        `【WORKFORCE STUDIO 3D V4.0 — LAB ${labId} (${meta.noteNo})】`,
+        `問い：${meta.question}`,
+        '',
+        `■ 何が起きたのか：${exp.what}`,
+        `■ なぜこの結果になったのか：${exp.why}`,
+        `■ 改善した指標：${exp.improved}`,
+        `■ 悪化した指標：${exp.worsened}`,
+        `■ 実務での注意点：${exp.caution}`,
+        `■ 実験の結論：${exp.conclusion}`
+      ].join('\n');
+      copyTextSafe(txt, (ok) => this._toast(ok ? '結果解説テキストをコピーしました' : 'コピーに失敗しました'));
+    });
+
+    document.getElementById('v4-btn-json-save').addEventListener('click', () => {
+      const payload = {
+        app: 'WORKFORCE STUDIO 3D V4.0 — MANAGEMENT LAB EDITION',
+        labId,
+        exportedAt: new Date().toISOString(),
+        state: this.labStates[labId]
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `workforce_v4_lab${labId}_condition.json`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+      this._toast(`LAB ${labId} の実験条件をJSON保存しました`);
+    });
+
+    document.getElementById('v4-btn-json-load').addEventListener('click', () => {
+      this.elFileInput.click();
+    });
+  }
+
+  _importLabJSON(rawText) {
+    try {
+      const obj = JSON.parse(rawText);
+      const targetLab = obj.labId && V4_LABS[obj.labId] ? obj.labId : this.currentLabId;
+      if (!obj.state || typeof obj.state !== 'object') {
+        this._toast('JSON形式が正しくありません（stateが見つかりません）');
+        return;
+      }
+      this.labStates[targetLab] = Object.assign({}, V4_LABS[targetLab].defaults, obj.state);
+      this.activePresetIdx[targetLab] = -1;
+      if (targetLab !== this.currentLabId || this.mode !== 'lab') {
+        this.navigate(targetLab);
+      } else {
+        this._renderControls(targetLab);
+        this._updateLabOutputs(targetLab);
+        this._syncPresetButtons(targetLab);
+      }
+      this._toast(`LAB ${targetLab} の実験条件JSONを読み込みました`);
+    } catch (e) {
+      this._toast('JSONの読み込みに失敗しました');
+    }
+  }
+
+  _syncPresetButtons(labId) {
+    document.querySelectorAll('#v4-preset-bar .v4-preset-btn').forEach(b => {
+      b.classList.toggle('active', Number(b.dataset.preset) === this.activePresetIdx[labId]);
+    });
+  }
+
+  /* ==========================================================================
+   * CONTROLS RENDERER
+   * ========================================================================== */
+  _renderControls(labId) {
+    const def = V4_LABS[labId];
+    const s = this.labStates[labId];
+    const host = document.getElementById('v4-ctrl-list');
+    if (!host) return;
+
+    let html = '';
+
+    def.controls.forEach(ctrl => {
+      const val = s[ctrl.key];
+      if (ctrl.type === 'choice') {
+        html += `
+          <div class="v4-ctrl-item">
+            <div class="v4-ctrl-top"><label>${ctrl.label}</label></div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;">
+              ${ctrl.options.map(opt => `
+                <button class="v4-preset-btn ${val === opt.val ? 'active' : ''}" data-seg-key="${ctrl.key}" data-seg-val="${opt.val}" style="flex:1;min-width:86px;">${opt.text}</button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else if (ctrl.type === 'toggle') {
+        const extraNote = (labId === '03' && ctrl.key === 'lockTotal')
+          ? `<div style="font-size:11px;color:#94a3b8;margin-top:4px;">現在合計：${(Number(s.mach)||0)+(Number(s.insp)||0)+(Number(s.pack)||0)}人（ON時は他工程から自動で人員移動）</div>`
+          : '';
+        html += `
+          <div class="v4-ctrl-item" style="${val ? 'border-color:rgba(56,189,248,0.35);background:rgba(56,189,248,0.06);' : ''}">
+            <div class="v4-ctrl-top">
+              <label>${ctrl.label}</label>
+              <button class="v4-preset-btn ${val ? 'active' : ''}" data-tog-key="${ctrl.key}" style="min-width:74px;">
+                ${val ? 'ON' : 'OFF'}
+              </button>
+            </div>
+            ${extraNote}
+          </div>
+        `;
+      } else {
+        const clsColor = ctrl.cls === 'fac-a' ? '#38bdf8' : ctrl.cls === 'fac-b' ? '#22c55e' : '#f1f6ff';
+        html += `
+          <div class="v4-ctrl-item">
+            <div class="v4-ctrl-top">
+              <label style="color:${clsColor};">${ctrl.label}</label>
+              <span class="v4-ctrl-val" id="v4-val-${ctrl.key}">${val}${ctrl.unit || ''}</span>
+            </div>
+            <div class="v4-ctrl-row">
+              <input type="range" data-rng-key="${ctrl.key}" min="${ctrl.min}" max="${ctrl.max}" step="${ctrl.step || 1}" value="${val}" />
+              <input type="number" data-num-key="${ctrl.key}" min="${ctrl.min}" max="${ctrl.max}" step="${ctrl.step || 1}" value="${val}" />
+            </div>
+          </div>
+        `;
+      }
+    });
+
+    // LAB 04: 4 One-touch events
+    if (labId === '04') {
+      html += `
+        <div class="v4-ctrl-item" style="border-color:rgba(245,158,11,0.35);background:rgba(245,158,11,0.06);">
+          <div class="v4-ctrl-top"><label style="color:#fde68a;">⚡ ワンタッチ発生イベント</label></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px;">
+            <button class="v4-preset-btn" data-lab04-ev="absent">検査担当者が欠勤</button>
+            <button class="v4-preset-btn" data-lab04-ev="overload">特定工程の負荷が増加</button>
+            <button class="v4-preset-btn" data-lab04-ev="equip">一部設備が停止</button>
+            <button class="v4-preset-btn" data-lab04-ev="demand">受注量が増加</button>
+          </div>
+        </div>
+      `;
+    }
+
+    // LAB 06: Collapsible advanced control (otherInternal)
+    if (labId === '06' && def.advancedControls) {
+      html += `
+        <details class="v4-details" style="margin-top:2px;">
+          <summary style="padding:8px 10px;font-size:11.5px;">⚙ 詳細設定（その他内部費用を変更）</summary>
+          <div style="padding:8px 10px;">
+            ${def.advancedControls.map(ctrl => `
+              <div class="v4-ctrl-top">
+                <label>${ctrl.label}</label>
+                <span class="v4-ctrl-val" id="v4-val-${ctrl.key}">${s[ctrl.key]}${ctrl.unit || ''}</span>
+              </div>
+              <div class="v4-ctrl-row" style="margin-top:4px;">
+                <input type="range" data-rng-key="${ctrl.key}" min="${ctrl.min}" max="${ctrl.max}" step="${ctrl.step || 1}" value="${s[ctrl.key]}" />
+                <input type="number" data-num-key="${ctrl.key}" min="${ctrl.min}" max="${ctrl.max}" step="${ctrl.step || 1}" value="${s[ctrl.key]}" />
+              </div>
+            `).join('')}
+          </div>
+        </details>
+      `;
+    }
+
+    host.innerHTML = html;
+
+    const applyChange = (key, rawVal) => {
+      const allCtrls = (def.controls || []).concat(def.advancedControls || []);
+      const metaCtrl = allCtrls.find(c => c.key === key);
+      let v = Number(rawVal);
+      if (isNaN(v)) return;
+      if (metaCtrl) v = Math.max(metaCtrl.min, Math.min(metaCtrl.max, v));
+
+      // LAB 03 locked 9-person transfer logic
+      if (labId === '03' && s.lockTotal && ['mach', 'insp', 'pack'].includes(key)) {
+        const oldVal = Number(s[key]) || 0;
+        let diff = Math.round(v) - oldVal;
+        if (diff === 0) return;
+        const others = ['mach', 'insp', 'pack'].filter(k => k !== key);
+        if (diff > 0) {
+          while (diff > 0) {
+            others.sort((a, b) => s[b] - s[a]);
+            if (s[others[0]] <= 1) break;
+            s[others[0]] -= 1;
+            s[key] += 1;
+            diff -= 1;
+          }
+        } else {
+          while (diff < 0 && s[key] > 1) {
+            others.sort((a, b) => s[a] - s[b]);
+            s[others[0]] += 1;
+            s[key] -= 1;
+            diff += 1;
+          }
+        }
+        this.activePresetIdx[labId] = -1;
+        this._syncPresetButtons(labId);
+        this._renderControls(labId);
+        this._updateLabOutputs(labId);
+        return;
+      }
+
+      s[key] = v;
+      this.activePresetIdx[labId] = -1;
+      this._syncPresetButtons(labId);
+      const valEl = document.getElementById(`v4-val-${key}`);
+      if (valEl && metaCtrl) valEl.textContent = `${v}${metaCtrl.unit || ''}`;
+      const rng = host.querySelector(`input[data-rng-key="${key}"]`);
+      const num = host.querySelector(`input[data-num-key="${key}"]`);
+      if (rng && Number(rng.value) !== v) rng.value = v;
+      if (num && Number(num.value) !== v) num.value = v;
+      this._updateLabOutputs(labId);
+    };
+
+    host.querySelectorAll('input[data-rng-key]').forEach(inp => {
+      inp.addEventListener('input', () => applyChange(inp.dataset.rngKey, inp.value));
+    });
+    host.querySelectorAll('input[data-num-key]').forEach(inp => {
+      inp.addEventListener('change', () => applyChange(inp.dataset.numKey, inp.value));
+    });
+    host.querySelectorAll('button[data-seg-key]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        s[btn.dataset.segKey] = btn.dataset.segVal;
+        this.activePresetIdx[labId] = -1;
+        this._syncPresetButtons(labId);
+        this._renderControls(labId);
+        this._updateLabOutputs(labId);
+      });
+    });
+    host.querySelectorAll('button[data-tog-key]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const k = btn.dataset.togKey;
+        s[k] = !s[k];
+        if (labId === '03' && k === 'lockTotal' && s.lockTotal) {
+          let total = s.mach + s.insp + s.pack;
+          const keys = ['mach', 'insp', 'pack'];
+          while (total > 9) {
+            keys.sort((a, b) => s[b] - s[a]);
+            if (s[keys[0]] <= 1) break;
+            s[keys[0]] -= 1; total--;
+          }
+          while (total < 9) {
+            keys.sort((a, b) => s[a] - s[b]);
+            s[keys[0]] += 1; total++;
+          }
+        }
+        this.activePresetIdx[labId] = -1;
+        this._syncPresetButtons(labId);
+        this._renderControls(labId);
+        this._updateLabOutputs(labId);
+      });
+    });
+
+    // LAB 04 one-touch events
+    host.querySelectorAll('button[data-lab04-ev]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const ev = btn.dataset.lab04Ev;
+        if (ev === 'absent') {
+          s.absentCount = (s.absentCount === 1) ? 2 : 1;
+          s.loadMode = 'normal';
+          this._toast(`イベント発生：検査担当者が${s.absentCount}名欠勤しました`);
+        } else if (ev === 'overload') {
+          s.loadMode = 'insp_heavy';
+          this._toast('イベント発生：検査工程の作業負荷が増加しました');
+        } else if (ev === 'equip') {
+          s.loadMode = 'equip_down';
+          this._toast('イベント発生：一部設備が停止し処理能力が低下しました');
+        } else if (ev === 'demand') {
+          s.loadMode = 'order_surge';
+          s.demand = 100;
+          this._toast('イベント発生：受注量が急増しました');
+        }
+        this.activePresetIdx[labId] = -1;
+        this._syncPresetButtons(labId);
+        this._renderControls(labId);
+        this._updateLabOutputs(labId);
+      });
+    });
+  }
+
+  /* ==========================================================================
+   * REALTIME OUTPUTS UPDATE
+   * ========================================================================== */
+  _updateLabOutputs(labId) {
+    const def = V4_LABS[labId];
+    const s = this.labStates[labId];
+    const c = def.compute(s);
+    const baseC = this.baseComputed[labId];
+
+    // 1. Spotlight
+    const spot = document.getElementById('v4-spotlight');
+    if (spot) spot.innerHTML = def.spotlight(s, c);
+
+    // 2. KPI Cards
+    const kpiGrid = document.getElementById('v4-kpi-grid');
+    if (kpiGrid) {
+      const kpis = def.kpis(s, c, baseC);
+      kpiGrid.innerHTML = kpis.map(k => {
+        const d = this._formatDelta(k);
+        return `
+          <div class="v4-kpi-card ${k.cls || ''}">
+            <div class="v4-kpi-lbl">${k.lbl}</div>
+            <div class="v4-kpi-num">${k.num}</div>
+            ${k.sub ? `<div class="v4-kpi-sub">${k.sub}</div>` : ''}
+            <div class="v4-delta ${d.tone}">${d.text}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // 3. Before / After Comparison Drawer
+    const baEl = document.getElementById('v4-ba-panel');
+    if (baEl) {
+      const baseKpis = def.kpis(def.defaults, baseC, baseC);
+      const curKpis = def.kpis(s, c, baseC);
+      baEl.innerHTML = `
+        <div style="font-size:12px;font-weight:800;color:#38bdf8;margin-bottom:8px;">
+          ⇄ 条件変更前（初期状態） vs 現在の条件 の比較
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="v4-matrix-table">
+            <thead>
+              <tr><th>指標</th><th>変更前（初期条件）</th><th>変更後（現在）</th><th>変化</th></tr>
+            </thead>
+            <tbody>
+              ${curKpis.map((k, idx) => {
+                const bk = baseKpis[idx] || { num: '-' };
+                const d = this._formatDelta(k);
+                const changed = bk.num !== k.num;
+                return `
+                  <tr>
+                    <td style="text-align:left;font-weight:700;">${k.lbl}</td>
+                    <td style="color:#94a3b8;">${bk.num}</td>
+                    <td style="color:${changed ? '#f8fafc' : '#94a3b8'};font-weight:${changed ? '800' : '600'};">${k.num}</td>
+                    <td style="color:${d.tone === 'up' ? '#4ade80' : d.tone === 'down' ? '#f87171' : '#94a3b8'};">${d.text}</td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    // 4. Dynamic Japanese Explanation (6 structured boxes)
+    const expGrid = document.getElementById('v4-explain-grid');
+    if (expGrid) {
+      const exp = def.explain(s, c);
+      expGrid.innerHTML = `
+        <div class="v4-exp-box">
+          <h4>1. 何が起きたのか</h4>
+          <p>${exp.what}</p>
+        </div>
+        <div class="v4-exp-box">
+          <h4>2. なぜこの結果になったのか</h4>
+          <p>${exp.why}</p>
+        </div>
+        <div class="v4-exp-box good">
+          <h4>3. 改善した指標・強み</h4>
+          <p>${exp.improved}</p>
+        </div>
+        <div class="v4-exp-box bad">
+          <h4>4. 悪化した指標・リスク</h4>
+          <p>${exp.worsened}</p>
+        </div>
+        <div class="v4-exp-box warn">
+          <h4>5. 実際の製造業で注意すべき点</h4>
+          <p>${exp.caution}</p>
+        </div>
+        <div class="v4-exp-box conclusion">
+          <h4>6. この実験の結論</h4>
+          <p>${exp.conclusion}</p>
+        </div>
+      `;
+    }
+
+    // 5. LAB 04 Skill Matrix (strictly consistent with multiRate formula)
+    if (labId === '04' && c.B && c.B.workers) {
+      const stageNames = ['加工', '検査', '梱包'];
+      const wrap = document.getElementById('v4-matrix-wrap');
+      const sub = document.getElementById('v4-matrix-sub');
+      if (sub) {
+        sub.textContent = `工場B 多能工：${c.B.multiCount}人 ÷ 総人員${c.totalWorkers}人 ＝ ${c.B.actualMultiRate.toFixed(1)}%`;
+      }
+      if (wrap) {
+        wrap.innerHTML = `
+          <table class="v4-matrix-table">
+            <thead>
+              <tr>
+                <th>作業者</th><th>主担当</th><th>加工</th><th>検査</th><th>梱包</th><th>状態</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${c.B.workers.map(w => `
+                <tr>
+                  <td style="font-weight:700;">${w.name}</td>
+                  <td>${stageNames[w.homeStage] || '-'}</td>
+                  <td><span class="v4-skill-cell ${w.skills[0] ? 'lv-ok' : 'lv-no'}">${w.skills[0] ? '○' : '−'}</span></td>
+                  <td><span class="v4-skill-cell ${w.skills[1] ? 'lv-ok' : 'lv-no'}">${w.skills[1] ? '○' : '−'}</span></td>
+                  <td><span class="v4-skill-cell ${w.skills[2] ? 'lv-ok' : 'lv-no'}">${w.skills[2] ? '○' : '−'}</span></td>
+                  <td style="color:${w.absent ? '#f87171' : w.isSupporting ? '#38bdf8' : w.isMulti ? '#4ade80' : '#94a3b8'};font-weight:700;">
+                    ${w.absent ? '欠勤' : w.isSupporting ? `応援中（${stageNames[w.activeStage]}）` : w.isMulti ? '多能工（応援可）' : '単能工'}
+                  </td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        `;
+      }
+    }
+
+    // 6. LAB 08 7-pair Trade-off Grid
+    if (labId === '08' && c.tradeoffs) {
+      const tg = document.getElementById('v4-tradeoff-grid');
+      if (tg) {
+        tg.innerHTML = c.tradeoffs.map(t => `
+          <div class="v4-tradeoff-item">
+            <b>${t.pair}</b>
+            <span>${t.note}</span>
+          </div>
+        `).join('');
+      }
+    }
+
+    // 7. Chart render
+    this._renderChartOnly();
+  }
+
+  _renderChartOnly() {
+    const canvas = document.getElementById('v4-chart-canvas');
+    if (!canvas) return;
+    const rect = canvas.parentElement.getBoundingClientRect();
+    const w = Math.max(300, Math.floor(rect.width));
+    const h = Math.max(220, Math.floor(rect.height));
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    if (canvas.width !== Math.floor(w * dpr) || canvas.height !== Math.floor(h * dpr)) {
+      canvas.width = Math.floor(w * dpr);
+      canvas.height = Math.floor(h * dpr);
+      canvas.style.width = w + 'px';
+      canvas.style.height = h + 'px';
+    }
+    const ctx = canvas.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const s = this.labStates[this.currentLabId];
+    const c = V4_LABS[this.currentLabId].compute(s);
+    drawLabChart(ctx, w, h, this.currentLabId, s, c);
+  }
+
+  /* ==========================================================================
+   * ANIMATION LOOP FOR 3D LAB STAGE
+   * ========================================================================== */
+  _startLoop() {
+    const tick = (ts) => {
+      const dt = this._lastTs ? Math.min(0.05, (ts - this._lastTs) / 1000) : 0.016;
+      this._lastTs = ts;
+      if (this.mode === 'lab' && this.stage3D) {
+        const labId = this.currentLabId;
+        const s = this.labStates[labId];
+        const c = V4_LABS[labId].compute(s);
+        this.stage3D.renderScene(labId, s, c, dt);
+      }
+      this._rafId = requestAnimationFrame(tick);
+    };
+    this._rafId = requestAnimationFrame(tick);
+  }
+}
+
 window.addEventListener('DOMContentLoaded', () => {
   const root = document.getElementById('root');
   if (root) {
-    window.appV3 = new WorkforceStudioV3App();
-    window.appV3.mount(root);
+    window.appV4 = new WorkforceStudioV4App();
+    window.appV4.mount(root);
   }
 });
 
